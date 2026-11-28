@@ -5,7 +5,7 @@
 **Pointillism Pink Lily Animation — Python (`NumPy` + `Pygame`) & Zero-Lag Mobile Web Edition.**
 
 [![Live on Vercel](https://img.shields.io/badge/Live%20Website-Vercel-ff5fa8?style=for-the-badge&logo=vercel&logoColor=white)](https://flowers-for-aishaaa-coded-by-krrish.vercel.app)
-[![Python Pygame](https://img.shields.io/badge/Python-Pygame%20%2B%20NumPy-6ee787?style=for-the-badge&logo=python&logoColor=white)](lilyum.py)
+[![Python Pygame](https://img.shields.io/badge/Python-Pygame%20%2B%20NumPy-6ee787?style=for-the-badge&logo=python&logoColor=white)](python/lilyum.py)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Flowers--for--Aishaaa--coded--by--Krrish-181717?style=for-the-badge&logo=github)](https://github.com/krrish-codes-it/Flowers-for-Aishaaa-coded-by-krrish)
 
 ---
@@ -21,7 +21,7 @@
 
 ## ✨ Overview
 
-**Flowers-for-Aishaaa-coded-by-Krrish** turns the generative **Pointillism Lily** Python artwork (`lilyum.py`) into an instant, mobile-smooth full-screen web experience alongside the original Python source code:
+**Flowers-for-Aishaaa-coded-by-Krrish** turns the generative **Pointillism Lily** Python artwork (`python/lilyum.py`) into an instant, mobile-smooth full-screen web experience alongside the original Python source code:
 - Growing green pointillist stem & 4 swaying leaves emerging from a dusty lavender soil mound.
 - 6 rotating, blooming 3D pink petals with yellow midribs, deep magenta spots, and additive glow.
 - Emerging cream filaments with glowing orange anthers, rotating orbital halo rings, twinkling background stardust, and drifting golden/pink pollen sparkles.
@@ -41,12 +41,13 @@
 
 ```text
 Flowers-for-Aishaaa-coded-by-Krrish/
-├── index.html          # Zero-lag HTML5 Canvas Pointillism Lily website
-├── lilyum.py           # Original Python + NumPy + Pygame desktop script
-├── requirements.txt    # Python desktop dependencies (numpy, pygame)
-├── vercel.json         # Edge caching headers
-├── .gitignore          # Excludes local virtualenvs & cache artifacts
-└── README.md           # Documentation, roadmap & live links
+├── index.html                  # Zero-lag HTML5 Canvas Pointillism Lily website
+├── python/
+│   ├── lilyum.py              # Original Python + NumPy + Pygame desktop script
+│   └── requirements.txt       # Python desktop dependencies (numpy, pygame)
+├── vercel.json                 # Edge caching headers
+├── .gitignore                  # Excludes local virtualenvs & cache artifacts
+└── README.md                   # Documentation, roadmap & live links
 ```
 
 ---
@@ -76,8 +77,8 @@ cd Flowers-for-Aishaaa-coded-by-Krrish
 
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python lilyum.py
+pip install -r python/requirements.txt
+python python/lilyum.py
 ```
 
 ---
