@@ -2,586 +2,1331 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Flowers for Aishaaa — Coded by Krrish</title>
-  <meta name="description" content="Pointillism blooming pink lily animation — Flowers for Aishaaa, coded by Krrish." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304020a'/%3E%3Ccircle cx='32' cy='28' r='13' fill='%23ff5fa8'/%3E%3Crect x='30' y='34' width='4' height='20' rx='2' fill='%236ee787'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08000f" />
+  <title>Flowers for Aishaaa — Neon Purple Lily Bouquet</title>
+  <meta name="description" content="3D Parametric Botanical Oriental Lily Bouquet in Neon Purple & Electric Violet, coded for Aisha by Krrish." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308000f'/%3E%3Ccircle cx='32' cy='28' r='14' fill='%23ff0065'/%3E%3Cpath d='M32 42v16M28 48l4-4 4 4' stroke='%2338ff88' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
       width: 100%;
       height: 100vh;
       height: 100dvh;
-      background: rgb(4, 2, 10);
-      color: #f3d8e8;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 45%, #180325 0%, #0c0114 55%, #050008 100%);
+      color: #f7e6f8;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
       overscroll-behavior: none;
-      touch-action: manipulation;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      -webkit-font-smoothing: antialiased;
     }
-    .stage {
-      position: relative;
-      height: min(98dvh, 1280px);
-      aspect-ratio: 720 / 1280;
-      max-width: 100vw;
-      overflow: hidden;
-      background: rgb(4, 2, 10);
-    }
-    canvas {
+
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
+      z-index: 1;
+      touch-action: none;
     }
-    .hud {
+
+    /* Cinematic Radial Vignette */
+    .vignette-overlay {
       position: fixed;
-      right: max(14px, env(safe-area-inset-right));
-      bottom: max(14px, env(safe-area-inset-bottom));
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 50% 48%, transparent 40%, rgba(5, 0, 8, 0.45) 80%, rgba(3, 0, 6, 0.85) 100%);
+    }
+
+    /* Museum Botanical HUD */
+    .botanical-hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
       z-index: 10;
       display: flex;
-      gap: 6px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    }
+
+    /* Top Left Header */
+    .hud-header {
+      max-width: 480px;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+
+    .specimen-title {
+      font-size: clamp(14px, 3.4vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffe8f5;
+      text-shadow: 0 0 16px rgba(255, 0, 101, 0.6);
+      display: flex;
       align-items: center;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(18, 10, 28, 0.72);
-      border: 1px solid rgba(255, 190, 225, 0.22);
-      font-size: 12px;
-      opacity: 0.45;
-      transition: opacity 0.2s ease;
+      gap: 8px;
     }
-    .hud:hover, .hud:focus-within { opacity: 0.96; }
-    button {
-      background: rgba(255, 150, 205, 0.18);
-      color: #ffe3f2;
-      border: 1px solid rgba(255, 190, 225, 0.28);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff1c91;
+      box-shadow: 0 0 10px #ff1c91, 0 0 18px #ff0065;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    .specimen-sub {
+      font-size: clamp(9px, 2.2vw, 11px);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: #bb8bcc;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    .hud-divider {
+      width: 140px;
+      height: 1px;
+      margin-top: 8px;
+      background: linear-gradient(90deg, #ff1c91 0%, rgba(255, 28, 145, 0) 100%);
+    }
+
+    /* Romantic Dedication Text */
+    .dedication-container {
+      position: fixed;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 12;
+      width: 90%;
+      max-width: 620px;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .dedication-line-1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(17px, 4.8vw, 28px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 0, 101, 0.85), 0 0 48px rgba(255, 28, 145, 0.65);
+      margin-bottom: 5px;
+    }
+
+    .dedication-line-2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(13px, 3.4vw, 18px);
+      font-style: italic;
+      letter-spacing: 0.16em;
+      color: #ffd6ec;
+      text-shadow: 0 0 8px rgba(255, 180, 216, 0.8), 0 0 20px rgba(255, 0, 101, 0.6);
+    }
+
+    /* Bottom Telemetry & Controls */
+    .hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .telemetry-card {
+      max-width: 440px;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+
+    .stage-status {
+      font-size: clamp(10px, 2.4vw, 12px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #ff3d94;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      text-shadow: 0 0 12px rgba(255, 28, 145, 0.4);
+    }
+
+    .stage-eq {
+      font-size: clamp(8.5px, 2.0vw, 10.5px);
+      color: #9d7db3;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-wrap {
+      width: clamp(160px, 45vw, 280px);
+      height: 3px;
+      background: rgba(72, 0, 34, 0.6);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(255, 0, 101, 0.2);
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff0065, #f755a8, #ffe8f3);
+      box-shadow: 0 0 10px #ff1c91;
+      transition: width 0.1s linear;
+    }
+
+    /* Unobtrusive Floating Controls */
+    .hud-controls {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(28, 4, 38, 0.65);
+      border: 1px solid rgba(255, 28, 145, 0.35);
+      color: #ffe8f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+      box-shadow: 0 0 12px rgba(255, 0, 101, 0.2);
     }
-    button:hover { background: rgba(255, 150, 205, 0.34); }
+
+    .hud-btn:hover, .hud-btn:active {
+      background: rgba(72, 0, 34, 0.85);
+      border-color: #ff1c91;
+      box-shadow: 0 0 18px rgba(255, 28, 145, 0.5);
+      transform: scale(1.06);
+    }
+
+    .hud-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* Sound indicator wave */
+    .sound-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .sound-bars span {
+      width: 2px;
+      background: #ffe8f5;
+      border-radius: 1px;
+      animation: soundBar 1s infinite ease-in-out;
+    }
+
+    .sound-bars span:nth-child(1) { height: 4px; animation-delay: 0.1s; }
+    .sound-bars span:nth-child(2) { height: 10px; animation-delay: 0.3s; }
+    .sound-bars span:nth-child(3) { height: 6px; animation-delay: 0.2s; }
+
+    .sound-muted .sound-bars span {
+      animation: none;
+      height: 2px !important;
+      background: #775588;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    @keyframes soundBar {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Touch hint */
+    .drag-hint {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: rgba(220, 180, 240, 0.55);
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 8;
+      transition: opacity 1s ease;
+    }
   </style>
 </head>
 <body>
-  <main class="stage" aria-label="Flowers for Aishaaa — Pointillism Lily Animation">
-    <canvas id="canvas"></canvas>
-    <div class="hud">
-      <button id="toggleBtn" type="button" aria-label="Pause or resume animation">Pause</button>
-      <button id="restartBtn" type="button" aria-label="Restart animation">Restart</button>
+
+  <!-- Audio Element -->
+  <audio id="bgMusic" src="audio/chalre-chalre-waal.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- WebGL Render Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Vignette -->
+  <div class="vignette-overlay"></div>
+
+  <!-- Interactive Drag Hint -->
+  <div class="drag-hint" id="dragHint">✦ Drag to Orbit in 3D ✦</div>
+
+  <!-- Dedicated Romantic Heading -->
+  <div class="dedication-container" id="dedicationBox">
+    <div class="dedication-line-1">For, MY MY MY MERI PYAARI AISHAAA</div>
+    <div class="dedication-line-2">With All The Love From Your's KRRISH</div>
+  </div>
+
+  <!-- Museum Specimen Botanical HUD -->
+  <div class="botanical-hud">
+    <div class="hud-header">
+      <div class="specimen-title">
+        <span class="pulse-dot"></span>
+        Lilium Orientalis
+      </div>
+      <div class="specimen-sub">3D Parametric Botanical Reconstruction // Specimen No. 04</div>
+      <div class="hud-divider"></div>
     </div>
-  </main>
+
+    <div class="hud-bottom">
+      <div class="telemetry-card">
+        <div class="stage-status" id="stageStatus">STAGE 01 // VASCULAR STEMS & LANCEOLATE FOLIAGE</div>
+        <div class="stage-eq" id="stageEq">S(u,v) : Bezier Spline Transport + Parallel Venation</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button class="hud-btn" id="soundBtn" aria-label="Toggle Sound" title="Sound">
+          <div class="sound-bars" id="soundBars">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+        <button class="hud-btn" id="replayBtn" aria-label="Restart Bloom" title="Replay">
+          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js (Edge-cached local + reliable cdnjs fallback) -->
+  <script src="js/three.min.js"></script>
+  <script>
+    if (typeof THREE === "undefined") {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
 
   <script>
   (() => {
     "use strict";
 
-    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarsePointerQuery = window.matchMedia("(pointer: coarse)");
-    const IS_MOBILE = window.innerWidth <= 768 || coarsePointerQuery.matches;
+    // ========================================================================
+    // 1. INSTANT ZERO-LAG AUDIO ENGINE (PRIORITY 3 & 4)
+    // ========================================================================
+    const bgMusic = document.getElementById("bgMusic");
+    const soundBtn = document.getElementById("soundBtn");
+    const soundBars = document.getElementById("soundBars");
+    let isMuted = false;
+    let audioStarted = false;
 
-    const W = IS_MOBILE ? 450 : 720;
-    const H = IS_MOBILE ? 800 : 1280;
-    const S = W / 720.0;
-    const DENSITY = IS_MOBILE ? 0.72 : 1.0;
+    bgMusic.volume = 0.85;
 
-    const T_STEM = 4.0;
-    const T_B0 = 5.0, T_B1 = 15.0;
-    const gx = W / 2, gy = H * 0.82;
-    const HS = 380 * S;
+    async function attemptAutoplay() {
+      if (audioStarted) return;
+      try {
+        bgMusic.muted = false;
+        await bgMusic.play();
+        audioStarted = true;
+        soundBtn.classList.remove("sound-muted");
+      } catch (err) {
+        // Cold autoplay policy blocked unmuted sound: start muted seamlessly
+        try {
+          bgMusic.muted = true;
+          await bgMusic.play();
+          audioStarted = true;
+          soundBtn.classList.add("sound-muted");
+        } catch (e) {}
 
-    const canvas = document.getElementById("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
-    const imgData = ctx.createImageData(W, H);
-    const buf32 = new Uint32Array(imgData.data.buffer);
-
-    // Precompute little-endian ABGR 32-bit background color (4, 2, 10)
-    const BG_U32 = (255 << 24) | (10 << 16) | (2 << 8) | 4;
-
-    const glowCanvas = document.createElement("canvas");
-    glowCanvas.width = Math.floor(W / 10);
-    glowCanvas.height = Math.floor(H / 10);
-    const glowCtx = glowCanvas.getContext("2d");
-
-    function mulberry32(seed) {
-      let a = seed >>> 0;
-      return function () {
-        a |= 0;
-        a = (a + 0x6D2B79F5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    const rand = mulberry32(11);
-    const uniform = (lo, hi) => lo + (hi - lo) * rand();
-    function normal(mean = 0, std = 1) {
-      const u1 = Math.max(1e-12, rand());
-      return mean + std * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * rand());
-    }
-    const clamp = (x, lo, hi) => x < lo ? lo : (x > hi ? hi : x);
-    function smooth(x) {
-      const c = clamp(x, 0, 1);
-      return c * c * (3 - 2 * c);
-    }
-    const lerp = (a, b, t) => a + (b - a) * t;
-
-    function interp1D(x, xs, ys) {
-      if (x <= xs[0]) return ys[0];
-      const last = xs.length - 1;
-      if (x >= xs[last]) return ys[last];
-      let lo = 0, hi = last;
-      while (hi - lo > 1) {
-        const mid = (lo + hi) >> 1;
-        if (xs[mid] <= x) lo = mid;
-        else hi = mid;
-      }
-      const t = (x - xs[lo]) / (xs[hi] - xs[lo]);
-      return ys[lo] + (ys[hi] - ys[lo]) * t;
-    }
-
-    // Reusable midrib buffers (zero per-frame allocations)
-    const K = 40;
-    const mUs = new Float64Array(K + 1);
-    const mR = new Float64Array(K + 1);
-    const mH = new Float64Array(K + 1);
-    for (let i = 0; i <= K; i++) mUs[i] = i / K;
-
-    function computeMidrib(L, a0, curl) {
-      const ds = L / K;
-      let cr = 0, ch = 0;
-      mR[0] = 0; mH[0] = 0;
-      for (let i = 1; i <= K; i++) {
-        const u = mUs[i];
-        const al = a0 + curl * Math.pow(u, 1.6);
-        cr += Math.sin(al) * ds;
-        ch += Math.cos(al) * ds;
-        mR[i] = cr;
-        mH[i] = ch;
+        // Arm silent, one-time passive touch/click/scroll unlock
+        const unlock = () => {
+          bgMusic.muted = false;
+          if (bgMusic.paused) bgMusic.play();
+          soundBtn.classList.remove("sound-muted");
+          isMuted = false;
+          window.removeEventListener("pointerdown", unlock);
+          window.removeEventListener("touchstart", unlock);
+          window.removeEventListener("click", unlock);
+          window.removeEventListener("keydown", unlock);
+        };
+        window.addEventListener("pointerdown", unlock, { passive: true, once: true });
+        window.addEventListener("touchstart", unlock, { passive: true, once: true });
+        window.addEventListener("click", unlock, { passive: true, once: true });
+        window.addEventListener("keydown", unlock, { passive: true, once: true });
       }
     }
 
-    const stops = [0, 0.35, 0.7, 1];
-    const NP = Math.round(2300 * DENSITY);
-    const petals = [];
-    for (let k = 0; k < 6; k++) {
-      const outer = (k % 2 === 0);
-      const pu = new Float32Array(NP);
-      const pv = new Float32Array(NP);
-      const prof = new Float32Array(NP);
-      const base = new Float32Array(NP * 3);
-      for (let i = 0; i < NP; i++) {
-        const u = Math.pow(rand(), 0.85);
-        const v = uniform(-1, 1);
-        pu[i] = u;
-        pv[i] = v;
-        prof[i] = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.7)), 0.9);
-        let rCol = interp1D(u, stops, [205, 255, 255, 255]);
-        let gCol = interp1D(u, stops, [40, 95, 150, 195]);
-        let bCol = interp1D(u, stops, [125, 165, 205, 228]);
-        if (Math.abs(v) < 0.07 && u < 0.55) {
-          rCol = 235; gCol = 225; bCol = 150;
-        } else if (rand() < 0.10 && u < 0.6 && Math.abs(v) < 0.75) {
-          rCol = 140; gCol = 15; bCol = 80;
-        }
-        if (Math.abs(v) > 0.88) {
-          rCol *= 1.08; gCol *= 1.08; bCol *= 1.08;
-        }
-        const bright = 0.82 + 0.35 * rand();
-        base[i * 3] = rCol * bright;
-        base[i * 3 + 1] = gCol * bright;
-        base[i * 3 + 2] = bCol * bright;
-      }
-      petals.push({
-        phi: (k * 60 + 8) * Math.PI / 180,
-        L: (outer ? 300 : 280) * S,
-        Wm: (outer ? 64 : 72) * S,
-        ac: outer ? 0.10 : 0.05,
-        ao: outer ? 1.05 : 0.82,
-        curl: outer ? 0.95 : 0.75,
-        pu, pv, prof, base
-      });
-    }
-
-    const NS = Math.round(3200 * DENSITY);
-    const st_s = new Float32Array(NS);
-    const st_dx = new Float32Array(NS);
-    const st_col = new Uint32Array(NS);
-    for (let i = 0; i < NS; i++) {
-      const s = rand();
-      st_s[i] = s;
-      st_dx[i] = normal(0, 1) * (3.2 * S) * (1 - 0.5 * s);
-      const b = 0.8 + 0.4 * rand();
-      const r = clamp(lerp(40, 120, s) * b, 0, 255) | 0;
-      const g = clamp(lerp(150, 215, s) * b, 0, 255) | 0;
-      const bl = clamp(lerp(95, 120, s) * b, 0, 255) | 0;
-      st_col[i] = (255 << 24) | (bl << 16) | (g << 8) | r;
-    }
-
-    const leaves = [];
-    for (const [s0, Lf, side] of [[0.10, 190, 1], [0.24, 175, -1], [0.40, 150, 1], [0.56, 120, -1]]) {
-      const n = Math.round(900 * DENSITY);
-      const u = new Float32Array(n);
-      const v = new Float32Array(n);
-      const prof = new Float32Array(n);
-      const col = new Uint32Array(n);
-      for (let i = 0; i < n; i++) {
-        const ui = Math.pow(rand(), 0.9);
-        const vi = uniform(-1, 1);
-        u[i] = ui;
-        v[i] = vi;
-        prof[i] = Math.pow(Math.sin(Math.PI * Math.pow(ui, 0.8)), 0.8);
-        let rCol = lerp(40, 140, ui);
-        let gCol = lerp(160, 235, ui);
-        let bCol = lerp(100, 140, ui);
-        if (Math.abs(vi) < 0.08) {
-          rCol = 190; gCol = 240; bCol = 170;
-        }
-        const br = 0.8 + 0.4 * rand();
-        const r = clamp(rCol * br, 0, 255) | 0;
-        const g = clamp(gCol * br, 0, 255) | 0;
-        const bl = clamp(bCol * br, 0, 255) | 0;
-        col[i] = (255 << 24) | (bl << 16) | (g << 8) | r;
-      }
-      leaves.push({ s0, L: Lf * S, side, u, v, prof, col, n });
-    }
-
-    const NG = Math.round(5000 * DENSITY);
-    const so_x = new Float32Array(NG);
-    const so_y = new Float32Array(NG);
-    const so_col = new Uint32Array(NG);
-    for (let i = 0; i < NG; i++) {
-      const dx = uniform(-340, 340) * S;
-      const mound = (1 - Math.pow(dx / (340 * S), 2)) * 55 * S;
-      so_x[i] = dx + gx;
-      so_y[i] = gy - mound * Math.sqrt(rand()) + normal(0, 1.5);
-      const r = clamp(lerp(70, 140, rand()) * 0.8, 0, 255) | 0;
-      const g = clamp(lerp(55, 100, rand()) * 0.8, 0, 255) | 0;
-      const bl = clamp(lerp(80, 120, rand()) * 0.8, 0, 255) | 0;
-      so_col[i] = (255 << 24) | (bl << 16) | (g << 8) | r;
-    }
-
-    const ND = Math.round(450 * DENSITY);
-    const d_x = new Float32Array(ND);
-    const d_y = new Float32Array(ND);
-    const d_sp = new Float32Array(ND);
-    const d_ph = new Float32Array(ND);
-    const d_f = new Float32Array(ND);
-    for (let i = 0; i < ND; i++) {
-      d_x[i] = rand() * W;
-      d_y[i] = rand() * H;
-      d_sp[i] = uniform(6, 22) * S;
-      d_ph[i] = rand() * 6.28;
-      d_f[i] = uniform(1, 4);
-    }
-
-    const N_RING = Math.round(1100 * DENSITY);
-    const N_ORB = Math.round(260 * DENSITY);
-    const ang_ring = Float32Array.from({ length: N_RING }, () => rand() * 6.28);
-    const ang_c = Array.from({ length: 6 }, () => Float32Array.from({ length: N_ORB }, () => rand() * 6.28));
-
-    const NF = Math.round(140 * DENSITY);
-    const f_off = Float32Array.from({ length: NF }, () => rand());
-    const f_ph = Float32Array.from({ length: NF }, () => rand() * 6.28);
-    const f_dr = Float32Array.from({ length: NF }, () => uniform(-80, 80) * S);
-    const f_sp = Float32Array.from({ length: NF }, () => uniform(0.05, 0.12));
-
-    const stam = Array.from({ length: 6 }, (_, k) => ({
-      phi: (k * 60 + 38) * Math.PI / 180,
-      uSamples: Float32Array.from({ length: 45 }, () => rand()),
-      an: Array.from({ length: 35 }, () => [normal(0, 1) * 5 * S, normal(0, 1) * 5 * S]),
-      anBright: Float32Array.from({ length: 35 }, () => 0.8 + 0.4 * rand())
-    }));
-
-    function stemX(s, t) {
-      const sway = 10 * S * Math.sin(0.9 * t);
-      return gx + 30 * S * Math.sin(2.2 * s) + sway * s * s;
-    }
-    const stemY = s => gy - s * HS;
-
-    const W_LIMIT = W - 2;
-    const H_LIMIT = H - 2;
-    function stamp(x, y, col32) {
-      const ix = x | 0;
-      const iy = y | 0;
-      if (ix >= 0 && ix < W_LIMIT && iy >= 0 && iy < H_LIMIT) {
-        const p0 = iy * W + ix;
-        buf32[p0] = col32;
-        buf32[p0 + 1] = col32;
-        buf32[p0 + W] = col32;
-      }
-    }
-
-    // O(N) 512-bin bucket sort buffer for 3D depth-sorted flower points (zero callbacks, zero GC)
-    const Z_BINS = 512;
-    const Z_MIN = -350 * S;
-    const Z_MAX = 350 * S;
-    const Z_INV_SPAN = (Z_BINS - 1) / (Z_MAX - Z_MIN);
-    const MAX_FLOWER_PTS = 6 * NP + 6 * 80 + 100;
-    const fxArr = new Float32Array(MAX_FLOWER_PTS);
-    const fyArr = new Float32Array(MAX_FLOWER_PTS);
-    const fcArr = new Uint32Array(MAX_FLOWER_PTS);
-    const fBinHead = new Int32Array(Z_BINS);
-    const fNext = new Int32Array(MAX_FLOWER_PTS);
-
-    function render(t) {
-      buf32.fill(BG_U32);
-
-      const g = smooth(t / T_STEM);
-      const e = smooth((t - T_B0) / (T_B1 - T_B0));
-      const rev = smooth((t - T_STEM + 0.3) / 1.6);
-      const hx = stemX(1.0, t), hy = stemY(1.0);
-
-      // Layer 1: Background stardust (z = -1000)
-      for (let i = 0; i < ND; i++) {
-        const tw = (0.35 + 0.65 * (Math.sin(t * d_f[i] + d_ph[i]) > 0.2 ? 1 : 0)) * 0.55;
-        let yy = (d_y[i] - t * d_sp[i]) % H;
-        if (yy < 0) yy += H;
-        const r = (255 * tw) | 0, gCol = (200 * tw) | 0, b = (235 * tw) | 0;
-        stamp(d_x[i], yy, (255 << 24) | (b << 16) | (gCol << 8) | r);
-      }
-
-      // Layer 2: Halo rings (z = -900)
-      const ha = smooth((t - T_B0 + 1.5) / 4.0) * 0.9;
-      if (ha > 0.01) {
-        const cx0 = hx, cy0 = hy - 90 * S;
-        const R = 300 * S;
-        const rot = t * 0.12;
-        const cRing = (255 << 24) | (((225 * ha * 0.7) | 0) << 16) | (((190 * ha * 0.7) | 0) << 8) | ((255 * ha * 0.7) | 0);
-        for (let i = 0; i < N_RING; i++) {
-          const a = ang_ring[i] + rot;
-          stamp(cx0 + R * Math.cos(a), cy0 + R * Math.sin(a), cRing);
-        }
-        const cOrb = (255 << 24) | (((215 * ha * 0.45) | 0) << 16) | (((170 * ha * 0.45) | 0) << 8) | ((255 * ha * 0.45) | 0);
-        for (let k = 0; k < 6; k++) {
-          const ca = rot * 1.3 + k * Math.PI / 3;
-          const ox = cx0 + R * Math.cos(ca), oy = cy0 + R * Math.sin(ca);
-          const ac = ang_c[k];
-          for (let i = 0; i < N_ORB; i++) {
-            const a = ac[i] + rot;
-            stamp(ox + R * 0.5 * Math.cos(a), oy + R * 0.5 * Math.sin(a), cOrb);
-          }
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        bgMusic.play();
+        bgMusic.muted = false;
+        isMuted = false;
+        soundBtn.classList.remove("sound-muted");
+      } else {
+        isMuted = !isMuted;
+        bgMusic.muted = isMuted;
+        if (isMuted) {
+          soundBtn.classList.add("sound-muted");
+        } else {
+          soundBtn.classList.remove("sound-muted");
         }
       }
-
-      // Layer 3: Soil mound (z = -500)
-      for (let i = 0; i < NG; i++) {
-        stamp(so_x[i], so_y[i], so_col[i]);
-      }
-
-      // Layer 4: Stem (z = -100)
-      for (let i = 0; i < NS; i++) {
-        const s = st_s[i];
-        if (s <= g) {
-          stamp(stemX(s, t) + st_dx[i], stemY(s), st_col[i]);
-        }
-      }
-
-      // Layer 5: Leaves (z = -90)
-      for (let lIdx = 0; lIdx < leaves.length; lIdx++) {
-        const lf = leaves[lIdx];
-        const lg = clamp((g - lf.s0) * 2.5, 0, 1);
-        if (lg <= 0.01) continue;
-        computeMidrib(lf.L * lg, 0.85, 1.1);
-        const bx = stemX(lf.s0, t), by = stemY(lf.s0);
-        const sway = Math.sin(t * 1.2 + lf.s0 * 5) * 0.03;
-        for (let i = 0; i < lf.n; i++) {
-          const rr = interp1D(lf.u[i], mUs, mR);
-          const hh = interp1D(lf.u[i], mUs, mH);
-          const wid = 15 * S * lf.prof[i] * lg;
-          const v = lf.v[i];
-          const x = bx + lf.side * (rr + v * wid * 0.35) + sway * hh * lf.side;
-          const y = by - hh + v * wid;
-          stamp(x, y, lf.col[i]);
-        }
-      }
-
-      // Layer 6: Rotating 3D Flower Petals & Stamens (O(N) bucket depth-sorted)
-      if (rev > 0.01) {
-        fBinHead.fill(-1);
-        let fCount = 0;
-
-        const psi = 0.25 + t * 0.22;
-        const tau = 0.5;
-        const cp = Math.cos(psi), sp = Math.sin(psi);
-        const ct = Math.cos(tau), st = Math.sin(tau);
-        const sway_t = Math.sin(t * 0.8) * 0.02;
-
-        function pushFlower(x, y, z, col32) {
-          if (fCount >= MAX_FLOWER_PTS) return;
-          let bin = ((z - Z_MIN) * Z_INV_SPAN) | 0;
-          if (bin < 0) bin = 0;
-          else if (bin >= Z_BINS) bin = Z_BINS - 1;
-          fxArr[fCount] = x;
-          fyArr[fCount] = y;
-          fcArr[fCount] = col32;
-          fNext[fCount] = fBinHead[bin];
-          fBinHead[bin] = fCount;
-          fCount++;
-        }
-
-        for (let pIdx = 0; pIdx < petals.length; pIdx++) {
-          const p = petals[pIdx];
-          const Ls = p.L * (0.45 + 0.55 * e) * (0.35 + 0.65 * rev);
-          const a0 = lerp(p.ac, p.ao, e);
-          const curl = (0.12 + 0.88 * e) * p.curl;
-          computeMidrib(Ls, a0, curl);
-          const ph = p.phi;
-          const cph = Math.cos(ph), sph = Math.sin(ph);
-          const wScale = p.Wm * (0.55 + 0.45 * e) * (0.35 + 0.65 * rev);
-          const cupFactor = 0.30 * (1 - e) - 0.25 * e;
-
-          for (let i = 0; i < NP; i++) {
-            const u = p.pu[i];
-            if (u > rev) continue;
-            const v = p.pv[i];
-            const rr = interp1D(u, mUs, mR);
-            const hh = interp1D(u, mUs, mH);
-            const wid = wScale * p.prof[i];
-            const X = rr * cph - v * wid * sph;
-            const Z = rr * sph + v * wid * cph;
-            const Y = hh + (v * v) * wid * cupFactor;
-            const Xp = X * cp + Z * sp;
-            const Zp = -X * sp + Z * cp;
-            const sy = Y * ct - Zp * st;
-            const shade = 0.55 + 0.45 * clamp(Zp / p.L * 0.8 + 0.5, 0, 1);
-            const tint = (1 - e) * clamp(u * 1.3, 0, 1) * 0.6;
-            const r = clamp((p.base[i * 3] * (1 - tint) + 135 * tint) * shade, 0, 255) | 0;
-            const gCol = clamp((p.base[i * 3 + 1] * (1 - tint) + 205 * tint) * shade, 0, 255) | 0;
-            const b = clamp((p.base[i * 3 + 2] * (1 - tint) + 125 * tint) * shade, 0, 255) | 0;
-            pushFlower(hx + Xp + sway_t * sy, hy - sy, Zp, (255 << 24) | (b << 16) | (gCol << 8) | r);
-          }
-        }
-
-        if (e > 0.28) {
-          const sr = smooth((e - 0.28) / 0.4);
-          const cFil = (255 << 24) | (200 << 16) | (235 << 8) | 245;
-          for (let sIdx = 0; sIdx < stam.length; sIdx++) {
-            const sdat = stam[sIdx];
-            const Ls = 215 * S * (0.4 + 0.6 * e) * sr;
-            computeMidrib(Ls, lerp(0.15, 0.62, e), 0.55 * e);
-            const ph = sdat.phi;
-            const cph = Math.cos(ph), sph = Math.sin(ph);
-            for (let i = 0; i < 45; i++) {
-              const u = sdat.uSamples[i];
-              const rr = interp1D(u, mUs, mR);
-              const hh = interp1D(u, mUs, mH);
-              const X = rr * cph, Z = rr * sph, Y = hh;
-              const Xp = X * cp + Z * sp, Zp = -X * sp + Z * cp;
-              const sy = Y * ct - Zp * st;
-              pushFlower(hx + Xp, hy - sy, Zp + 5, cFil);
-            }
-            const tx = mR[K] * cph;
-            const tz = mR[K] * sph;
-            const ty = mH[K];
-            const txp = tx * cp + tz * sp, tzp = -tx * sp + tz * cp;
-            const tsy = ty * ct - tzp * st;
-            for (let i = 0; i < 35; i++) {
-              const [ax, ay] = sdat.an[i];
-              const br = sdat.anBright[i];
-              const r = clamp(255 * br, 0, 255) | 0;
-              const gCol = clamp(150 * br, 0, 255) | 0;
-              const b = clamp(40 * br, 0, 255) | 0;
-              pushFlower(hx + txp + ax * 1.6, hy - tsy + ay * 0.7, tzp + 6, (255 << 24) | (b << 16) | (gCol << 8) | r);
-            }
-          }
-        }
-
-        // Draw sorted back-to-front bins in linear O(N)
-        for (let bin = 0; bin < Z_BINS; bin++) {
-          let idx = fBinHead[bin];
-          while (idx !== -1) {
-            stamp(fxArr[idx], fyArr[idx], fcArr[idx]);
-            idx = fNext[idx];
-          }
-        }
-      }
-
-      // Layer 7: Falling sparkles (z = 300)
-      if (e > 0.6) {
-        const fa = smooth((e - 0.6) / 0.4);
-        for (let i = 0; i < NF; i++) {
-          const q = (t * f_sp[i] + f_off[i]) % 1.0;
-          const fx = hx + f_dr[i] * q + Math.sin(q * 7 + f_ph[i]) * 25 * S;
-          const fy = (hy - 110 * S) + q * (gy - hy + 90 * S);
-          const fade = (1 - q) * fa;
-          if (f_ph[i] > 3.1) {
-            const r = (255 * fade) | 0, gCol = (190 * fade) | 0, b = (80 * fade) | 0;
-            stamp(fx, fy, (255 << 24) | (b << 16) | (gCol << 8) | r);
-          } else {
-            const r = (255 * fade) | 0, gCol = (150 * fade) | 0, b = (205 * fade) | 0;
-            stamp(fx, fy, (255 << 24) | (b << 16) | (gCol << 8) | r);
-          }
-        }
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-      glowCtx.drawImage(canvas, 0, 0, glowCanvas.width, glowCanvas.height);
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.drawImage(glowCanvas, 0, 0, W, H);
-      ctx.restore();
-    }
-
-    let t = 0.0;
-    let paused = false;
-    let lastTs = performance.now();
-    let rafId = 0;
-    const toggleBtn = document.getElementById("toggleBtn");
-    const restartBtn = document.getElementById("restartBtn");
-
-    function togglePause() {
-      paused = !paused;
-      toggleBtn.textContent = paused ? "Resume" : "Pause";
-    }
-    function restart() {
-      t = 0.0;
-      if (reducedMotionQuery.matches) render(15.0);
-    }
-
-    toggleBtn.addEventListener("click", togglePause);
-    restartBtn.addEventListener("click", restart);
-    window.addEventListener("keydown", ev => {
-      if (ev.code === "Space") { ev.preventDefault(); togglePause(); }
-      if (ev.key === "r" || ev.key === "R") restart();
     });
 
-    function loop(now) {
-      if (document.hidden) { rafId = 0; return; }
-      if (reducedMotionQuery.matches) {
-        render(15.0);
-        rafId = 0;
-        return;
-      }
-      const dt = Math.min(0.05, (now - lastTs) / 1000.0);
-      lastTs = now;
-      if (!paused) t += dt;
-      render(t);
-      rafId = requestAnimationFrame(loop);
+    document.addEventListener("DOMContentLoaded", attemptAutoplay);
+    window.addEventListener("load", attemptAutoplay);
+
+    // ========================================================================
+    // 2. MATHEMATICAL UTILITIES
+    // ========================================================================
+    const clamp = (x, lo = 0.0, hi = 1.0) => Math.max(lo, Math.min(hi, x));
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / Math.max(1e-8, e1 - e0), 0.0, 1.0);
+      return t * t * (3.0 - 2.0 * t);
+    };
+    const smootherstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / Math.max(1e-8, e1 - e0), 0.0, 1.0);
+      return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+    };
+
+    function evalCubicBezier(p0, p1, p2, p3, u) {
+      const om = 1.0 - u;
+      const om2 = om * om;
+      const om3 = om2 * om;
+      const u2 = u * u;
+      const u3 = u2 * u;
+      return new THREE.Vector3(
+        om3 * p0[0] + 3.0 * om2 * u * p1[0] + 3.0 * om * u2 * p2[0] + u3 * p3[0],
+        om3 * p0[1] + 3.0 * om2 * u * p1[1] + 3.0 * om * u2 * p2[1] + u3 * p3[1],
+        om3 * p0[2] + 3.0 * om2 * u * p1[2] + 3.0 * om * u2 * p2[2] + u3 * p3[2]
+      );
     }
 
-    function startLoop() {
-      if (!rafId && !document.hidden) {
-        lastTs = performance.now();
-        rafId = requestAnimationFrame(loop);
-      }
+    function evalCubicBezierTangent(p0, p1, p2, p3, u) {
+      const om = 1.0 - u;
+      const om2 = om * om;
+      const u2 = u * u;
+      return new THREE.Vector3(
+        3.0 * om2 * (p1[0] - p0[0]) + 6.0 * om * u * (p2[0] - p1[0]) + 3.0 * u2 * (p3[0] - p2[0]),
+        3.0 * om2 * (p1[1] - p0[1]) + 6.0 * om * u * (p2[1] - p1[1]) + 3.0 * u2 * (p3[1] - p2[1]),
+        3.0 * om2 * (p1[2] - p0[2]) + 6.0 * om * u * (p2[2] - p1[2]) + 3.0 * u2 * (p3[2] - p2[2])
+      ).normalize();
     }
+
+    function computeBishopFrame(tangents) {
+      const n = tangents.length;
+      const n1 = new Array(n);
+      const n2 = new Array(n);
+      let t0 = tangents[0];
+      let v = Math.abs(t0.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      n1[0] = new THREE.Vector3().crossVectors(t0, v).normalize();
+      n2[0] = new THREE.Vector3().crossVectors(t0, n1[0]).normalize();
+
+      for (let i = 1; i < n; i++) {
+        const prevT = tangents[i - 1];
+        const curT = tangents[i];
+        const axis = new THREE.Vector3().crossVectors(prevT, curT);
+        const len = axis.length();
+        if (len > 1e-6) {
+          axis.normalize();
+          const dot = clamp(prevT.dot(curT), -1.0, 1.0);
+          const angle = Math.acos(dot);
+          const q = new THREE.Quaternion().setFromAxisAngle(axis, angle);
+          n1[i] = n1[i - 1].clone().applyQuaternion(q).normalize();
+          n2[i] = n2[i - 1].clone().applyQuaternion(q).normalize();
+        } else {
+          n1[i] = n1[i - 1].clone();
+          n2[i] = n2[i - 1].clone();
+        }
+      }
+      return { n1, n2 };
+    }
+
+    function buildBasisFromDir(direction, upHint = new THREE.Vector3(0, 1, 0)) {
+      const yAxis = direction.clone().normalize();
+      let up = upHint.clone();
+      if (Math.abs(yAxis.dot(up)) > 0.95) {
+        up = new THREE.Vector3(0, 0, 1);
+      }
+      const xAxis = new THREE.Vector3().crossVectors(up, yAxis).normalize();
+      const zAxis = new THREE.Vector3().crossVectors(xAxis, yAxis).normalize();
+      const m = new THREE.Matrix4();
+      m.makeBasis(xAxis, yAxis, zAxis);
+      return m;
+    }
+
+    // ========================================================================
+    // 3. THREE.JS SCENE, CAMERA & ADAPTIVE RENDERING ENGINE
+    // ========================================================================
+    const canvas = document.getElementById("webgl-canvas");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x06010a);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(-0.02, 0.52, 3.85);
+
+    const isMobile = window.innerWidth <= 768;
+    const maxDPR = isMobile ? 1.5 : Math.min(window.devicePixelRatio, 2.0);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: !isMobile,
+      powerPreference: "high-performance",
+      stencil: false,
+      depth: true
+    });
+    renderer.setPixelRatio(maxDPR);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+
+    // Rich Botanical Studio Lights
+    const ambLight = new THREE.AmbientLight(0x280236, 0.65);
+    scene.add(ambLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff2fa, 1.45);
+    keyLight.position.set(-2.4, 4.8, 3.8);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x751288, 0.9);
+    fillLight.position.set(3.2, -1.5, 2.5);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xff0065, 1.6);
+    rimLight.position.set(0.0, -3.2, -3.5);
+    scene.add(rimLight);
+
+    const bouquetGroup = new THREE.Group();
+    bouquetGroup.position.set(0.0, 0.22, 0.0);
+    scene.add(bouquetGroup);
+
+    // ========================================================================
+    // 4. VELVETY NEON PURPLE PROCEDURAL PALETTE & SHADER
+    // ========================================================================
+    // Stop colors matching errorythm_lily_neon_purple.py
+    const C_BLACK_PLUM = new THREE.Color(0x0c0312);
+    const C_DEEP_VIOLET = new THREE.Color(0x480022);
+    const C_ELECTRIC_PURPLE = new THREE.Color(0xff0065);
+    const C_VIOLET_LAVENDER = new THREE.Color(0xf755a8);
+    const C_BRIGHT_LAVENDER = new THREE.Color(0xffb4d8);
+    const C_SOFT_WHITE = new THREE.Color(0xffe8f3);
+    const C_NECTARY_LIME = new THREE.Color(0x42f068);
+    const C_STEM_DARK = new THREE.Color(0x0e2e14);
+    const C_STEM_BRIGHT = new THREE.Color(0x38f060);
+    const C_ANTHER_GOLD = new THREE.Color(0xff9e24);
+
+    const petalMaterial = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.28,
+      metalness: 0.05,
+      emissive: new THREE.Color(0x320025),
+      emissiveIntensity: 0.45,
+      side: THREE.DoubleSide,
+      shadowSide: THREE.DoubleSide
+    });
+
+    const stemMaterial = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.45,
+      metalness: 0.05,
+      side: THREE.DoubleSide
+    });
+
+    const leafMaterial = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.40,
+      metalness: 0.08,
+      side: THREE.DoubleSide
+    });
+
+    const wireframeMaterial = new THREE.LineBasicMaterial({
+      color: 0xff1c91,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending
+    });
+
+    const antherMaterial = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.65,
+      metalness: 0.05,
+      side: THREE.DoubleSide
+    });
+
+    // ========================================================================
+    // 5. PARAMETRIC GEOMETRY GENERATORS
+    // ========================================================================
+    const animatedElements = [];
+
+    // --- STEMS & PEDICELS ---
+    function buildStemGeometry(p0, p1, p2, p3, rBase, rTip, Nu = 32, Nv = 12) {
+      const uArr = [];
+      const tangents = [];
+      for (let i = 0; i < Nu; i++) {
+        const u = i / (Nu - 1);
+        uArr.push(u);
+        tangents.push(evalCubicBezierTangent(p0, p1, p2, p3, u));
+      }
+      const { n1, n2 } = computeBishopFrame(tangents);
+
+      const positions = [];
+      const colors = [];
+      const indices = [];
+
+      for (let i = 0; i < Nu; i++) {
+        const u = uArr[i];
+        const pos = evalCubicBezier(p0, p1, p2, p3, u);
+        let r = rBase * (1.0 - u) + rTip * u;
+        if (u > 0.90) r *= 1.0 + 0.25 * smoothstep(0.90, 1.0, u);
+
+        for (let j = 0; j < Nv; j++) {
+          const v = (j / Nv) * 2.0 - 1.0;
+          const theta = (v + 1.0) * Math.PI;
+          const ridge = 1.0 + 0.03 * Math.cos(6.0 * theta);
+          const rad = r * ridge;
+
+          const nX = Math.cos(theta) * n1[i].x + Math.sin(theta) * n2[i].x;
+          const nY = Math.cos(theta) * n1[i].y + Math.sin(theta) * n2[i].y;
+          const nZ = Math.cos(theta) * n1[i].z + Math.sin(theta) * n2[i].z;
+
+          positions.push(pos.x + rad * nX, pos.y + rad * nY, pos.z + rad * nZ);
+
+          // Deep emerald into violet stem striation
+          const mix = u;
+          const baseC = new THREE.Color().lerpColors(C_STEM_DARK, C_STEM_BRIGHT, mix);
+          const striation = 0.94 + 0.06 * Math.cos(6.0 * theta);
+          colors.push(baseC.r * striation, baseC.g * striation, baseC.b * striation);
+        }
+      }
+
+      for (let i = 0; i < Nu - 1; i++) {
+        for (let j = 0; j < Nv; j++) {
+          const nextJ = (j + 1) % Nv;
+          const a = i * Nv + j;
+          const b = (i + 1) * Nv + j;
+          const c = (i + 1) * Nv + nextJ;
+          const d = i * Nv + nextJ;
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+
+      return { geom, posArr: uArr.map(u => evalCubicBezier(p0, p1, p2, p3, u)), tanArr: tangents };
+    }
+
+    // --- LANCEOLATE LEAF ---
+    function buildLeafGeometry(origin, stemDir, azimuth, length, width, archDrop, twist) {
+      const Nu = 28;
+      const Nv = 12;
+      const positions = [];
+      const colors = [];
+      const indices = [];
+
+      const rotY = new THREE.Matrix4().makeRotationY(azimuth);
+
+      for (let i = 0; i < Nu; i++) {
+        const u = i / (Nu - 1);
+        const wProf = width * Math.pow(Math.max(0.0, Math.sin(Math.PI * Math.pow(u, 0.66))), 0.92) * (1.0 - 0.12 * u)
+          + 0.10 * width * Math.pow(1.0 - u, 3.0);
+        const reach = length * (0.90 * u + 0.10 * Math.sin(0.5 * Math.PI * u));
+        const elev = length * (0.46 * u - archDrop * Math.pow(u, 2.1));
+        const twAng = twist * Math.pow(u, 1.35);
+
+        for (let j = 0; j < Nv; j++) {
+          const v = (j / (Nv - 1)) * 2.0 - 1.0;
+          const fold = 0.055 * width * Math.pow(Math.abs(v), 1.35) * (1.0 - 0.45 * u) - 0.025 * width * Math.pow(v, 4.0);
+
+          const xLoc = wProf * v * Math.cos(twAng) - fold * Math.sin(twAng);
+          const zLoc = elev + wProf * v * Math.sin(twAng) + fold * Math.cos(twAng);
+          const yLoc = reach;
+
+          const pLocal = new THREE.Vector3(xLoc, yLoc, zLoc).applyMatrix4(rotY);
+          const pWorld = pLocal.add(origin);
+
+          positions.push(pWorld.x, pWorld.y, pWorld.z);
+
+          const midrib = Math.exp(-Math.pow(v / 0.12, 2.0));
+          const edgeGrad = Math.pow(Math.abs(v), 1.4);
+          const leafCol = new THREE.Color().lerpColors(C_STEM_BRIGHT, C_STEM_DARK, edgeGrad);
+          leafCol.lerp(new THREE.Color(0x164d26), midrib * 0.45);
+          colors.push(leafCol.r, leafCol.g, leafCol.b);
+        }
+      }
+
+      for (let i = 0; i < Nu - 1; i++) {
+        for (let j = 0; j < Nv - 1; j++) {
+          const a = i * Nv + j;
+          const b = (i + 1) * Nv + j;
+          const c = (i + 1) * Nv + (j + 1);
+          const d = i * Nv + (j + 1);
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+
+      return geom;
+    }
+
+    // --- LILY TEPAL (PETAL) ---
+    function buildLilyTepalGeometry(center, basis, azimuth, isInner, scale, openness, colorVariant) {
+      const Nu = 34;
+      const Nv = 18;
+      const positions = [];
+      const colors = [];
+      const indices = [];
+
+      const wMax = (isInner ? 0.46 : 0.39) * scale;
+      const length = (isInner ? 1.26 : 1.24) * scale;
+
+      const thetaBase = isInner ? 0.18 : 0.30;
+      const thetaFlare = (isInner ? 0.74 : 0.88) * openness + 0.14;
+      const thetaRecurve = (isInner ? 1.55 : 1.72) * Math.pow(openness, 1.18);
+
+      const rMid = new Float32Array(Nu);
+      const yMid = new Float32Array(Nu);
+      const angles = new Float32Array(Nu);
+
+      rMid[0] = (isInner ? 0.036 : 0.078) * scale;
+      yMid[0] = (isInner ? 0.035 : 0.0) * scale;
+
+      const ds = length / (Nu - 1);
+      for (let i = 0; i < Nu; i++) {
+        const u = i / (Nu - 1);
+        angles[i] = thetaBase
+          + thetaFlare * smoothstep(0.04, 0.58, u)
+          + (thetaRecurve - thetaFlare) * Math.pow(smoothstep(0.42, 1.0, u), 1.25);
+        if (i > 0) {
+          const ang = 0.5 * (angles[i - 1] + angles[i]);
+          rMid[i] = rMid[i - 1] + ds * Math.sin(ang);
+          yMid[i] = yMid[i - 1] + ds * Math.cos(ang);
+        }
+      }
+
+      const cosAz = Math.cos(azimuth);
+      const sinAz = Math.sin(azimuth);
+
+      for (let i = 0; i < Nu; i++) {
+        const u = i / (Nu - 1);
+        const envelope = Math.pow(Math.max(0.0, Math.sin(Math.PI * Math.pow(u, 0.58))), 0.72);
+        const tipRound = 1.0 - 0.12 * (u * u * u);
+        const wProfile = wMax * envelope * tipRound + 0.055 * scale * Math.pow(1.0 - u, 2.6);
+
+        const Ang = angles[i];
+        const outR = Math.cos(Ang);
+        const outY = -Math.sin(Ang);
+
+        const wrapR = rMid[i] + 0.16 * scale;
+        const cylBlend = 1.0 - 0.55 * smoothstep(0.35, 0.85, u);
+
+        for (let j = 0; j < Nv; j++) {
+          const v = (j / (Nv - 1)) * 2.0 - 1.0;
+          const furrow = 0.028 * scale * Math.exp(-Math.pow(v / 0.16, 2.0)) * (1.0 - 0.60 * u);
+          const reflex = 0.045 * scale * (v * v) * smoothstep(0.35, 0.90, u);
+          const ruffleAmp = (isInner ? 0.044 : 0.028) * scale * openness;
+          const ruffleEnv = Math.max(0.0, Math.sin(Math.PI * u)) * smoothstep(0.15, 0.88, u) * Math.pow(Math.abs(v), 2.3);
+          const phase = isInner ? 0.85 : -0.75;
+          const ruffle = ruffleAmp * ruffleEnv * Math.sin(6.0 * Math.PI * u + phase * Math.sign(v));
+          const dispOut = furrow + reflex + ruffle;
+
+          const phiLocal = (wProfile * v) / wrapR;
+          const phiEff = phiLocal * cylBlend;
+          const xPlanar = (wProfile * v) * (1.0 - cylBlend);
+
+          const rBaseSurf = wrapR * Math.cos(phiEff) - 0.16 * scale + dispOut * outR;
+          const xBaseSurf = wrapR * Math.sin(phiEff) + xPlanar;
+          const yLocal = yMid[i] + dispOut * outY;
+
+          // Rotate by azimuth in petal-flower coordinates
+          const px = xBaseSurf * cosAz + rBaseSurf * sinAz;
+          const pz = -xBaseSurf * sinAz + rBaseSurf * cosAz;
+          const py = yLocal;
+
+          const pWorld = new THREE.Vector3(px, py, pz).applyMatrix4(basis).add(center);
+          positions.push(pWorld.x, pWorld.y, pWorld.z);
+
+          // Neon Purple Palette stops
+          const throatStar = Math.exp(-Math.pow(u / 0.15, 2.0)) * Math.exp(-Math.pow(v / 0.22, 2.0));
+          const heartFlush = smoothstep(0.04, 0.20, u) * (1.0 - smoothstep(0.45, 0.82, u)) * (1.0 - smoothstep(0.30, 0.80, Math.abs(v)));
+          const deepV = smoothstep(0.07, 0.18, u) * (1.0 - smoothstep(0.36, 0.70, u)) * Math.exp(-Math.pow(v / 0.18, 2.0));
+
+          // Base tone: Soft White / Lavender
+          const c = new THREE.Color().copy(C_SOFT_WHITE);
+          c.lerp(C_BRIGHT_LAVENDER, smoothstep(0.2, 0.8, u) * 0.4);
+          c.lerp(C_VIOLET_LAVENDER, heartFlush * 0.85);
+          c.lerp(C_ELECTRIC_PURPLE, deepV * 0.95);
+          c.lerp(C_NECTARY_LIME, throatStar * 0.9);
+
+          colors.push(c.r, c.g, c.b);
+        }
+      }
+
+      for (let i = 0; i < Nu - 1; i++) {
+        for (let j = 0; j < Nv - 1; j++) {
+          const a = i * Nv + j;
+          const b = (i + 1) * Nv + j;
+          const c = (i + 1) * Nv + (j + 1);
+          const d = i * Nv + (j + 1);
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      geom.setIndex(indices);
+      geom.computeVertexNormals();
+
+      return geom;
+    }
+
+    // --- STAMENS, ANTHERS & PISTIL ---
+    function buildStamensAndPistil(center, basis, scale) {
+      const group = new THREE.Group();
+
+      // 1. Central Pistil
+      const Nu_s = 22;
+      const uArr_p = [];
+      const p0 = [0, 0, 0];
+      const p1 = [0.02 * scale, 0.36 * scale, 0.03 * scale];
+      const p2 = [0.04 * scale, 0.72 * scale, 0.07 * scale];
+      const p3 = [0.02 * scale, 1.02 * scale, 0.14 * scale];
+      const tan_p = [];
+      for (let i = 0; i < Nu_s; i++) {
+        const u = i / (Nu_s - 1);
+        uArr_p.push(u);
+        tan_p.push(evalCubicBezierTangent(p0, p1, p2, p3, u));
+      }
+      const { n1: pn1, n2: pn2 } = computeBishopFrame(tan_p);
+
+      const posPistil = [];
+      const colPistil = [];
+      const idxPistil = [];
+      const Nv_s = 8;
+
+      for (let i = 0; i < Nu_s; i++) {
+        const u = uArr_p[i];
+        const pos = evalCubicBezier(p0, p1, p2, p3, u);
+        const rBase = scale * 0.020 * (1.0 - 0.20 * u);
+        const isStigma = u > 0.84;
+
+        for (let j = 0; j < Nv_s; j++) {
+          const theta = (j / Nv_s) * Math.PI * 2.0;
+          let r = rBase;
+          if (isStigma) {
+            const sw = Math.sin(Math.PI * (u - 0.84) / 0.16);
+            const lobe = 1.0 + 0.45 * Math.cos(3.0 * theta);
+            r = rBase + scale * 0.022 * sw * lobe;
+          }
+
+          const pt = new THREE.Vector3(
+            pos.x + r * (Math.cos(theta) * pn1[i].x + Math.sin(theta) * pn2[i].x),
+            pos.y + r * (Math.cos(theta) * pn1[i].y + Math.sin(theta) * pn2[i].y),
+            pos.z + r * (Math.cos(theta) * pn1[i].z + Math.sin(theta) * pn2[i].z)
+          ).applyMatrix4(basis).add(center);
+
+          posPistil.push(pt.x, pt.y, pt.z);
+
+          const col = isStigma ? new THREE.Color(0xb51e68) : new THREE.Color().lerpColors(C_NECTARY_LIME, C_SOFT_WHITE, u);
+          colPistil.push(col.r, col.g, col.b);
+        }
+      }
+
+      for (let i = 0; i < Nu_s - 1; i++) {
+        for (let j = 0; j < Nv_s; j++) {
+          const nextJ = (j + 1) % Nv_s;
+          idxPistil.push(i * Nv_s + j, (i + 1) * Nv_s + j, i * Nv_s + nextJ);
+          idxPistil.push((i + 1) * Nv_s + j, (i + 1) * Nv_s + nextJ, i * Nv_s + nextJ);
+        }
+      }
+
+      const pistilGeom = new THREE.BufferGeometry();
+      pistilGeom.setAttribute("position", new THREE.Float32BufferAttribute(posPistil, 3));
+      pistilGeom.setAttribute("color", new THREE.Float32BufferAttribute(colPistil, 3));
+      pistilGeom.setIndex(idxPistil);
+      pistilGeom.computeVertexNormals();
+      group.add(new THREE.Mesh(pistilGeom, stemMaterial));
+
+      // 2. Six Stamens (Filament + Anther)
+      for (let k = 0; k < 6; k++) {
+        const az = k * (Math.PI / 3.0) + 0.26;
+        const ca = Math.cos(az);
+        const sa = Math.sin(az);
+        const flare = (0.27 + 0.03 * (k % 2)) * scale;
+        const hTip = (0.88 + 0.04 * (k % 3)) * scale;
+
+        const fp0 = [0.028 * scale * ca, 0.02 * scale, 0.028 * scale * sa];
+        const fp1 = [0.075 * scale * ca, 0.34 * scale, 0.075 * scale * sa];
+        const fp2 = [0.195 * scale * ca, 0.68 * scale, 0.195 * scale * sa];
+        const fp3 = [flare * ca, hTip, flare * sa];
+
+        const fPts = [];
+        for (let i = 0; i <= 16; i++) {
+          const u = i / 16;
+          const pos = evalCubicBezier(fp0, fp1, fp2, fp3, u).applyMatrix4(basis).add(center);
+          fPts.push(pos);
+        }
+        const filGeom = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fPts), 16, 0.009 * scale, 6, false);
+        const filMesh = new THREE.Mesh(filGeom, new THREE.MeshStandardMaterial({
+          color: 0xfff0fb,
+          roughness: 0.3,
+          metalness: 0.1
+        }));
+        group.add(filMesh);
+
+        // Anther at tip (bilobed ellipsoid)
+        const antherGeom = new THREE.SphereGeometry(0.032 * scale, 8, 6);
+        antherGeom.scale(1.0, 2.4, 0.7);
+        const antherCol = [];
+        for (let v = 0; v < antherGeom.attributes.position.count; v++) {
+          antherCol.push(C_ANTHER_GOLD.r, C_ANTHER_GOLD.g, C_ANTHER_GOLD.b);
+        }
+        antherGeom.setAttribute("color", new THREE.Float32BufferAttribute(antherCol, 3));
+        const antherMesh = new THREE.Mesh(antherGeom, antherMaterial);
+        antherMesh.position.copy(fPts[fPts.length - 1]);
+        antherMesh.rotation.set(Math.random() * 0.4, az, Math.PI / 4);
+        group.add(antherMesh);
+      }
+
+      return group;
+    }
+
+    // --- LILY BUD ---
+    function buildLilyBudGeometry(center, basis, scale, isCracking) {
+      const group = new THREE.Group();
+      for (let k = 0; k < 3; k++) {
+        const az = k * (Math.PI * 2.0 / 3.0);
+        const tepalGeom = buildLilyTepalGeometry(
+          center, basis, az, false, scale * 0.75, isCracking ? 0.22 : 0.08, "bud"
+        );
+        const mesh = new THREE.Mesh(tepalGeom, petalMaterial);
+        group.add(mesh);
+      }
+      return group;
+    }
+
+    // ========================================================================
+    // 6. ASSEMBLE COMPLETE 3D BOUQUET SCENE
+    // ========================================================================
+    // 1. Three Main Stems
+    const stemsSpec = [
+      {
+        p0: [0.03, -2.55, 0.02], p1: [0.09, -1.35, 0.06],
+        p2: [0.14, -0.35, 0.04], p3: [0.10, 0.34, 0.10], rb: 0.048, rt: 0.034
+      },
+      {
+        p0: [-0.06, -2.55, -0.04], p1: [-0.14, -1.25, -0.05],
+        p2: [-0.18, -0.10, -0.02], p3: [-0.14, 0.82, -0.04], rb: 0.046, rt: 0.032
+      },
+      {
+        p0: [0.00, -2.55, -0.08], p1: [-0.04, -1.40, -0.10],
+        p2: [0.02, -0.20, -0.09], p3: [0.03, 1.28, -0.10], rb: 0.042, rt: 0.027
+      }
+    ];
+
+    const stemCurves = [];
+    stemsSpec.forEach(spec => {
+      const { geom, posArr, tanArr } = buildStemGeometry(spec.p0, spec.p1, spec.p2, spec.p3, spec.rb, spec.rt);
+      const mesh = new THREE.Mesh(geom, stemMaterial);
+      bouquetGroup.add(mesh);
+      stemCurves.push({ posArr, tanArr });
+    });
+
+    // 2. Five Branching Pedicels
+    const pedicelsSpec = [
+      { p0: [0.12, 0.08, 0.07], p1: [0.19, 0.20, 0.15], p2: [0.24, 0.29, 0.23], p3: [0.27, 0.36, 0.30], rb: 0.030, rt: 0.025 },
+      { p0: [-0.15, 0.52, -0.03], p1: [-0.23, 0.68, 0.04], p2: [-0.29, 0.80, 0.10], p3: [-0.34, 0.90, 0.15], rb: 0.028, rt: 0.024 },
+      { p0: [-0.14, -0.45, -0.04], p1: [-0.25, -0.34, 0.05], p2: [-0.33, -0.25, 0.12], p3: [-0.38, -0.18, 0.18], rb: 0.027, rt: 0.023 },
+      { p0: [0.02, 1.12, -0.09], p1: [0.05, 1.30, -0.06], p2: [0.07, 1.46, -0.04], p3: [0.08, 1.60, -0.02], rb: 0.025, rt: 0.021 },
+      { p0: [0.10, 0.34, 0.10], p1: [0.28, 0.66, 0.02], p2: [0.42, 0.94, -0.04], p3: [0.50, 1.16, -0.08], rb: 0.025, rt: 0.021 }
+    ];
+    pedicelsSpec.forEach(spec => {
+      const { geom } = buildStemGeometry(spec.p0, spec.p1, spec.p2, spec.p3, spec.rb, spec.rt, 20, 8);
+      const mesh = new THREE.Mesh(geom, stemMaterial);
+      bouquetGroup.add(mesh);
+    });
+
+    // 3. Lanceolate Leaves Along Stems
+    const leavesSpec = [
+      { s: 0, u: 5,  az: 0.45,  l: 0.92, w: 0.17, a: 0.35, tw: 0.20 },
+      { s: 0, u: 9,  az: 2.35,  l: 1.00, w: 0.18, a: 0.36, tw: -0.16 },
+      { s: 0, u: 14, az: -1.15, l: 1.04, w: 0.19, a: 0.33, tw: 0.22 },
+      { s: 0, u: 19, az: 0.85,  l: 0.94, w: 0.17, a: 0.30, tw: -0.18 },
+      { s: 0, u: 24, az: -0.55, l: 0.84, w: 0.16, a: 0.27, tw: 0.14 },
+      { s: 1, u: 7,  az: -2.25, l: 0.94, w: 0.17, a: 0.35, tw: -0.20 },
+      { s: 1, u: 12, az: 3.05,  l: 1.02, w: 0.18, a: 0.34, tw: 0.16 },
+      { s: 1, u: 17, az: -1.65, l: 0.98, w: 0.18, a: 0.32, tw: -0.22 },
+      { s: 1, u: 23, az: 2.25,  l: 0.88, w: 0.16, a: 0.29, tw: 0.18 },
+      { s: 2, u: 10, az: -0.25, l: 0.88, w: 0.16, a: 0.34, tw: 0.15 },
+      { s: 2, u: 16, az: 1.25,  l: 0.92, w: 0.17, a: 0.31, tw: -0.18 },
+      { s: 2, u: 22, az: -2.85, l: 0.82, w: 0.15, a: 0.28, tw: 0.16 }
+    ];
+    leavesSpec.forEach(spec => {
+      const origin = stemCurves[spec.s].posArr[spec.u];
+      const stemDir = stemCurves[spec.s].tanArr[spec.u];
+      const geom = buildLeafGeometry(origin, stemDir, spec.az, spec.l, spec.w, spec.a, spec.tw);
+      const mesh = new THREE.Mesh(geom, leafMaterial);
+      bouquetGroup.add(mesh);
+    });
+
+    // 4. Three Blooming Oriental Lilies
+    const flowersSpec = [
+      {
+        center: new THREE.Vector3(0.27, 0.36, 0.30),
+        dir: new THREE.Vector3(0.22, 0.50, 0.84),
+        scale: 0.90, openness: 1.00, rot: 0.22, variant: "stargazer"
+      },
+      {
+        center: new THREE.Vector3(-0.34, 0.90, 0.15),
+        dir: new THREE.Vector3(-0.24, 0.58, 0.78),
+        scale: 0.84, openness: 0.95, rot: 0.75, variant: "soft_rose"
+      },
+      {
+        center: new THREE.Vector3(-0.38, -0.18, 0.18),
+        dir: new THREE.Vector3(-0.30, 0.46, 0.83),
+        scale: 0.76, openness: 0.82, rot: -0.32, variant: "blush_ivory"
+      }
+    ];
+
+    const flowerGroups = [];
+    flowersSpec.forEach(f => {
+      const flGroup = new THREE.Group();
+      const basis = buildBasisFromDir(f.dir);
+
+      // 3 Outer Tepals
+      for (let k = 0; k < 3; k++) {
+        const az = f.rot + k * (Math.PI * 2.0 / 3.0);
+        const geom = buildLilyTepalGeometry(f.center, basis, az, false, f.scale, f.openness, f.variant);
+        const mesh = new THREE.Mesh(geom, petalMaterial);
+        flGroup.add(mesh);
+
+        // Additive wireframe isoline overlay
+        const wireGeom = new THREE.WireframeGeometry(geom);
+        const wireLine = new THREE.LineSegments(wireGeom, wireframeMaterial);
+        flGroup.add(wireLine);
+      }
+
+      // 3 Inner Tepals
+      for (let k = 0; k < 3; k++) {
+        const az = f.rot + (k + 0.5) * (Math.PI * 2.0 / 3.0);
+        const geom = buildLilyTepalGeometry(f.center, basis, az, true, f.scale, f.openness, f.variant);
+        const mesh = new THREE.Mesh(geom, petalMaterial);
+        flGroup.add(mesh);
+
+        const wireGeom = new THREE.WireframeGeometry(geom);
+        const wireLine = new THREE.LineSegments(wireGeom, wireframeMaterial);
+        flGroup.add(wireLine);
+      }
+
+      // Stamens & Pistil
+      const reproGroup = buildStamensAndPistil(f.center, basis, f.scale);
+      flGroup.add(reproGroup);
+
+      bouquetGroup.add(flGroup);
+      flowerGroups.push(flGroup);
+    });
+
+    // 5. Two Lily Buds
+    const bud1Basis = buildBasisFromDir(new THREE.Vector3(0.06, 0.95, 0.16));
+    const bud1 = buildLilyBudGeometry(new THREE.Vector3(0.08, 1.60, -0.02), bud1Basis, 0.80, true);
+    bouquetGroup.add(bud1);
+
+    const bud2Basis = buildBasisFromDir(new THREE.Vector3(0.36, 0.90, 0.12));
+    const bud2 = buildLilyBudGeometry(new THREE.Vector3(0.50, 1.16, -0.08), bud2Basis, 0.74, false);
+    bouquetGroup.add(bud2);
+
+    // 6. Floating Botanical Pollen & Stardust Sparkles
+    const nParticles = 120;
+    const pGeom = new THREE.BufferGeometry();
+    const pPositions = new Float32Array(nParticles * 3);
+    const pPhases = new Float32Array(nParticles);
+    const pSpeeds = new Float32Array(nParticles);
+
+    for (let i = 0; i < nParticles; i++) {
+      pPositions[i * 3 + 0] = (Math.random() - 0.5) * 3.2;
+      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 4.2;
+      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 2.6;
+      pPhases[i] = Math.random() * Math.PI * 2.0;
+      pSpeeds[i] = 0.2 + Math.random() * 0.4;
+    }
+    pGeom.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+
+    // Circular glowing particle texture
+    function createCircleTexture() {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+      grad.addColorStop(0.35, "rgba(255, 120, 210, 0.85)");
+      grad.addColorStop(0.75, "rgba(255, 28, 145, 0.35)");
+      grad.addColorStop(1, "rgba(255, 28, 145, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+    const particleTexture = createCircleTexture();
+
+    const pMaterial = new THREE.PointsMaterial({
+      color: 0xffaae6,
+      map: particleTexture,
+      size: isMobile ? 0.085 : 0.11,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const particles = new THREE.Points(pGeom, pMaterial);
+    scene.add(particles);
+
+    // ========================================================================
+    // 7. CINEMATIC STAGE TIMELINE & BOTANICAL TELEMETRY
+    // ========================================================================
+    const STAGES = [
+      { t: 0.0, end: 2.4, title: "STAGE 01 // VASCULAR STEMS & LANCEOLATE FOLIAGE", eq: "S(u,v) : Bezier Spline Transport + Parallel Venation" },
+      { t: 2.4, end: 4.6, title: "STAGE 02 // 3D TEPAL ISOLINE BLUEPRINT", eq: "W(u) = w_max * sin(pi * u^0.58) + Ruffle(u,v)" },
+      { t: 4.6, end: 7.8, title: "STAGE 03 // SUBSURFACE PIGMENTATION & PAPILLAE", eq: "SSS Shader + Nectar Guide + Recurved Tepal Unfurling" },
+      { t: 7.8, end: 10.2, title: "STAGE 04 // ANDROECIUM ANTHERS & TRILOBED STIGMA", eq: "6 Versatile Filaments + Central Gynoecium Formation" },
+      { t: 10.2, end: 13.0, title: "STAGE 05 // COMPLETE BOTANICAL SPECIMEN REVEAL", eq: "Full 3D Bouquet Turntable Showcase" }
+    ];
+
+    const stageStatusEl = document.getElementById("stageStatus");
+    const stageEqEl = document.getElementById("stageEq");
+    const progressFillEl = document.getElementById("progressFill");
+    const dedicationBox = document.getElementById("dedicationBox");
+    const dragHint = document.getElementById("dragHint");
+
+    let animTime = 0.0;
+    const DURATION = 13.0;
+    let isPaused = false;
+    let userInteracted = false;
+
+    // Restart Button
+    document.getElementById("replayBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      animTime = 0.0;
+      targetRotY = 0.0;
+      curRotY = 0.0;
+      targetRotX = 0.0;
+      curRotX = 0.0;
+      attemptAutoplay();
+    });
+
+    // ========================================================================
+    // 8. INTERACTIVE 3D ORBIT & TOUCH SYSTEM
+    // ========================================================================
+    let isDragging = false;
+    let prevMouseX = 0;
+    let prevMouseY = 0;
+    let curRotX = 0.0;
+    let curRotY = 0.0;
+    let targetRotX = 0.0;
+    let targetRotY = 0.0;
+
+    function onPointerDown(e) {
+      isDragging = true;
+      prevMouseX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+      prevMouseY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+      if (!userInteracted) {
+        userInteracted = true;
+        dragHint.style.opacity = "0";
+      }
+      attemptAutoplay();
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+      const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+      const dx = clientX - prevMouseX;
+      const dy = clientY - prevMouseY;
+      prevMouseX = clientX;
+      prevMouseY = clientY;
+
+      targetRotY += dx * 0.007;
+      targetRotX = clamp(targetRotX + dy * 0.005, -0.6, 0.6);
+    }
+
+    function onPointerUp() {
+      isDragging = false;
+    }
+
+    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+
+    window.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("touchmove", onPointerMove, { passive: true });
+    window.addEventListener("touchend", onPointerUp, { passive: true });
+
+    // Wheel zoom
+    window.addEventListener("wheel", (e) => {
+      camera.position.z = clamp(camera.position.z + e.deltaY * 0.0025, 3.2, 7.5);
+    }, { passive: true });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        isPaused = !isPaused;
+      } else if (e.code === "KeyR") {
+        animTime = 0.0;
+      }
+    });
+
+    // ========================================================================
+    // 9. ANIMATION LOOP (LOCKED 60 FPS, ZERO ALLOCATIONS)
+    // ========================================================================
+    let lastStamp = performance.now();
+
+    function renderLoop(now) {
+      requestAnimationFrame(renderLoop);
+      const delta = Math.min((now - lastStamp) / 1000.0, 0.08);
+      lastStamp = now;
+
+      if (!isPaused) {
+        animTime += delta;
+      }
+
+      // Loop time or hold in showcase stage
+      const cycleTime = animTime % (DURATION + 10.0);
+      const activeT = Math.min(cycleTime, DURATION);
+
+      // Update Telemetry Stage & Equation
+      let currentStage = STAGES[STAGES.length - 1];
+      for (let s of STAGES) {
+        if (activeT >= s.t && activeT < s.end) {
+          currentStage = s;
+          break;
+        }
+      }
+      if (stageStatusEl.textContent !== currentStage.title) {
+        stageStatusEl.textContent = currentStage.title;
+        stageEqEl.textContent = currentStage.eq;
+      }
+
+      const progress = clamp(activeT / DURATION, 0.0, 1.0);
+      progressFillEl.style.width = (progress * 100).toFixed(1) + "%";
+
+      // Dedication reveal
+      if (activeT > 3.0) {
+        const dAlpha = smootherstep(3.0, 6.0, activeT);
+        dedicationBox.style.opacity = dAlpha.toFixed(2);
+      } else {
+        dedicationBox.style.opacity = "0";
+      }
+
+      // Wireframe blueprint fade-in & crossfade to solid petals
+      const wireOpacity = (activeT < 4.6)
+        ? smootherstep(1.5, 3.0, activeT) * 0.75
+        : (1.0 - smootherstep(5.5, 9.5, activeT)) * 0.75;
+      wireframeMaterial.opacity = Math.max(0.02, wireOpacity);
+
+      // Bloom growth scaling
+      const bloomProg = smootherstep(1.5, 8.5, activeT);
+      const scaleCurrent = 0.25 + 0.75 * bloomProg;
+      bouquetGroup.scale.set(scaleCurrent, scaleCurrent, scaleCurrent);
+
+      // Turntable rotation with inertia
+      if (!isDragging) {
+        targetRotY += 0.0035; // gentle continuous cinematic turntable
+      }
+      curRotY += (targetRotY - curRotY) * 0.08;
+      curRotX += (targetRotX - curRotX) * 0.08;
+
+      bouquetGroup.rotation.y = curRotY;
+      bouquetGroup.rotation.x = curRotX;
+
+      // Update Floating Sparkles
+      const posAttr = pGeom.attributes.position;
+      const pArr = posAttr.array;
+      for (let i = 0; i < nParticles; i++) {
+        pArr[i * 3 + 1] += delta * pSpeeds[i];
+        pArr[i * 3 + 0] += Math.sin(now * 0.001 + pPhases[i]) * 0.0012;
+        if (pArr[i * 3 + 1] > 2.6) {
+          pArr[i * 3 + 1] = -2.2;
+          pArr[i * 3 + 0] = (Math.random() - 0.5) * 3.2;
+        }
+      }
+      posAttr.needsUpdate = true;
+
+      // Render Frame
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(renderLoop);
+
+    // ========================================================================
+    // 10. RESIZE & LIFECYCLE MANAGEMENT
+    // ========================================================================
+    function onResize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(isMobile ? 1.5 : Math.min(window.devicePixelRatio, 2.0));
+    }
+    window.addEventListener("resize", onResize, { passive: true });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        isPaused = true;
+        if (!bgMusic.paused) bgMusic.pause();
       } else {
-        startLoop();
+        isPaused = false;
+        lastStamp = performance.now();
+        if (audioStarted && !isMuted) bgMusic.play();
       }
     });
 
-    startLoop();
   })();
   </script>
 </body>
