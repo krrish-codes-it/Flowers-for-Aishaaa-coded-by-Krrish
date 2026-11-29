@@ -188,67 +188,7 @@
       transition: width 0.1s linear;
     }
 
-    /* Unobtrusive Floating Controls */
-    .hud-controls {
-      display: flex;
-      gap: 8px;
-      pointer-events: auto;
-    }
 
-    .hud-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(28, 4, 38, 0.65);
-      border: 1px solid rgba(255, 28, 145, 0.35);
-      color: #ffe8f5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: all 0.25s ease;
-      box-shadow: 0 0 12px rgba(255, 0, 101, 0.2);
-    }
-
-    .hud-btn:hover, .hud-btn:active {
-      background: rgba(72, 0, 34, 0.85);
-      border-color: #ff1c91;
-      box-shadow: 0 0 18px rgba(255, 28, 145, 0.5);
-      transform: scale(1.06);
-    }
-
-    .hud-btn svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-    }
-
-    /* Sound indicator wave */
-    .sound-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-
-    .sound-bars span {
-      width: 2px;
-      background: #ffe8f5;
-      border-radius: 1px;
-      animation: soundBar 1s infinite ease-in-out;
-    }
-
-    .sound-bars span:nth-child(1) { height: 4px; animation-delay: 0.1s; }
-    .sound-bars span:nth-child(2) { height: 10px; animation-delay: 0.3s; }
-    .sound-bars span:nth-child(3) { height: 6px; animation-delay: 0.2s; }
-
-    .sound-muted .sound-bars span {
-      animation: none;
-      height: 2px !important;
-      background: #775588;
-    }
 
     @keyframes pulseGlow {
       0%, 100% { transform: scale(1); opacity: 0.8; }
@@ -283,8 +223,8 @@
 </head>
 <body>
 
-  <!-- Audio Element -->
-  <audio id="bgMusic" src="audio/chalre-chalre-waal.mp3" preload="auto" loop playsinline></audio>
+  <!-- Audio Element (Zero-UI Persistent Background Music) -->
+  <audio id="bgMusic" src="audio/chalre-chalre-waal.mp3" autoplay preload="auto" loop playsinline></audio>
 
   <!-- WebGL Render Canvas -->
   <canvas id="webgl-canvas"></canvas>
@@ -320,17 +260,6 @@
           <div class="progress-bar-fill" id="progressFill"></div>
         </div>
       </div>
-
-      <div class="hud-controls">
-        <button class="hud-btn" id="soundBtn" aria-label="Toggle Sound" title="Sound">
-          <div class="sound-bars" id="soundBars">
-            <span></span><span></span><span></span>
-          </div>
-        </button>
-        <button class="hud-btn" id="replayBtn" aria-label="Restart Bloom" title="Replay">
-          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
-        </button>
-      </div>
     </div>
   </div>
 
@@ -347,70 +276,44 @@
     "use strict";
 
     // ========================================================================
-    // 1. INSTANT ZERO-LAG AUDIO ENGINE (PRIORITY 3 & 4)
+    // 1. INSTANT ZERO-UI BACKGROUND AUDIO ENGINE (PRIORITIES 3 & 4)
     // ========================================================================
     const bgMusic = document.getElementById("bgMusic");
-    const soundBtn = document.getElementById("soundBtn");
-    const soundBars = document.getElementById("soundBars");
-    let isMuted = false;
-    let audioStarted = false;
-
-    bgMusic.volume = 0.85;
+    bgMusic.volume = 0.90;
+    bgMusic.loop = true;
 
     async function attemptAutoplay() {
-      if (audioStarted) return;
       try {
         bgMusic.muted = false;
         await bgMusic.play();
-        audioStarted = true;
-        soundBtn.classList.remove("sound-muted");
       } catch (err) {
-        // Cold autoplay policy blocked unmuted sound: start muted seamlessly
+        // When cold browser policy blocks unmuted audio on start, play muted immediately
         try {
           bgMusic.muted = true;
           await bgMusic.play();
-          audioStarted = true;
-          soundBtn.classList.add("sound-muted");
         } catch (e) {}
 
-        // Arm silent, one-time passive touch/click/scroll unlock
+        // Unmute silently on the visitor's very first touch, swipe, click, or scroll
         const unlock = () => {
           bgMusic.muted = false;
           if (bgMusic.paused) bgMusic.play();
-          soundBtn.classList.remove("sound-muted");
-          isMuted = false;
           window.removeEventListener("pointerdown", unlock);
           window.removeEventListener("touchstart", unlock);
           window.removeEventListener("click", unlock);
           window.removeEventListener("keydown", unlock);
+          window.removeEventListener("wheel", unlock);
         };
         window.addEventListener("pointerdown", unlock, { passive: true, once: true });
         window.addEventListener("touchstart", unlock, { passive: true, once: true });
         window.addEventListener("click", unlock, { passive: true, once: true });
         window.addEventListener("keydown", unlock, { passive: true, once: true });
+        window.addEventListener("wheel", unlock, { passive: true, once: true });
       }
     }
 
-    soundBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (bgMusic.paused) {
-        bgMusic.play();
-        bgMusic.muted = false;
-        isMuted = false;
-        soundBtn.classList.remove("sound-muted");
-      } else {
-        isMuted = !isMuted;
-        bgMusic.muted = isMuted;
-        if (isMuted) {
-          soundBtn.classList.add("sound-muted");
-        } else {
-          soundBtn.classList.remove("sound-muted");
-        }
-      }
-    });
-
     document.addEventListener("DOMContentLoaded", attemptAutoplay);
     window.addEventListener("load", attemptAutoplay);
+    attemptAutoplay();
 
     // ========================================================================
     // 2. MATHEMATICAL UTILITIES
@@ -1149,16 +1052,7 @@
     let isPaused = false;
     let userInteracted = false;
 
-    // Restart Button
-    document.getElementById("replayBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      animTime = 0.0;
-      targetRotY = 0.0;
-      curRotY = 0.0;
-      targetRotX = 0.0;
-      curRotX = 0.0;
-      attemptAutoplay();
-    });
+
 
     // ========================================================================
     // 8. INTERACTIVE 3D ORBIT & TOUCH SYSTEM
