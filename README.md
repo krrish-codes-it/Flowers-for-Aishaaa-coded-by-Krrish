@@ -2,16 +2,16 @@
 
 # 🌸 Flowers-for-Aishaaa-coded-by-Krrish
 
-**3D Parametric Botanical Oriental Lily Bouquet in Neon Purple & Electric Violet — Python (`OpenCV` + `NumPy`) & Zero-Lag Mobile WebGL Edition with Auto-Playing Background Audio.**
+**Generative Pointillism Pink Lily Flower — Python (`NumPy` + `Pygame`) & Ultra-Optimized Zero-Lag Mobile Web Engine with Persistent Background Audio.**
 
-[![Live on Vercel](https://img.shields.io/badge/Live%20Website-Vercel-ff0065?style=for-the-badge&logo=vercel&logoColor=white)](https://flowers-for-aishaaa-coded-by-krrish.vercel.app)
-[![Python OpenCV](https://img.shields.io/badge/Python-OpenCV%20%2B%20NumPy-6ee787?style=for-the-badge&logo=python&logoColor=white)](python/errorythm_lily_neon_purple.py)
+[![Live on Vercel](https://img.shields.io/badge/Live%20Website-Vercel-ff5fa8?style=for-the-badge&logo=vercel&logoColor=white)](https://flowers-for-aishaaa-coded-by-krrish.vercel.app)
+[![Python Script](https://img.shields.io/badge/Python-NumPy%20%2B%20Pygame-6ee787?style=for-the-badge&logo=python&logoColor=white)](python/lilyum.py)
 [![Audio Track](https://img.shields.io/badge/Audio-Chalre%20Chalre%20Waal-f755a8?style=for-the-badge&logo=soundcharts&logoColor=white)](audio/chalre-chalre-waal.mp3)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Flowers--for--Aishaaa--coded--by--Krrish-181717?style=for-the-badge&logo=github)](https://github.com/krrish-codes-it/Flowers-for-Aishaaa-coded-by-krrish)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Flowers--for--Aishaaa--coded--by--Krrish-181717?style=for-the-badge&logo=github)](https://github.com/krrish-codes-it/Flowers-for-Aishaaa-coded-by-Krrish)
 
 <br/>
 
-<img src="preview.png" alt="Flowers for Aishaaa Neon Purple Lily Bouquet Preview" width="360" style="border-radius: 12px; box-shadow: 0 0 24px rgba(255, 0, 101, 0.4);" />
+<img src="preview.png" alt="Flowers for Aishaaa Pointillism Lily Flower Preview" width="360" style="border-radius: 14px; box-shadow: 0 0 30px rgba(255, 95, 168, 0.45);" />
 
 ---
 
@@ -26,27 +26,30 @@
 
 ## ✨ Overview
 
-**Flowers-for-Aishaaa-coded-by-Krrish** is a bespoke generative 3D botanical artwork coded for Aisha by Krrish. It renders a full 3D bouquet of **Oriental Lilies (`Lilium orientalis`)** in an electric neon purple, deep plum, and glowing magenta visual theme:
+**Flowers-for-Aishaaa-coded-by-Krrish** is a generative pointillism botanical artwork coded for Aisha by Krrish. Derived from the original mathematical model in [`python/lilyum.py`](python/lilyum.py) and visual design in [`python/lilyum_kod_gorselleri.pdf`](python/lilyum_kod_gorselleri.pdf), the work portrays a blooming pink lily through thousands of luminous stochastic pointillism particles:
 
-- **3 Blooming Oriental Lilies:** Hero Center-Right (*Stargazer*), Hero Upper-Left (*Soft-Rose*), and Lower Trumpet (*Blush-Ivory*) with recurved tepals, furrowed midribs, and natural marginal ruffling.
-- **2 Botanical Lily Buds:** Crown Apex & Right Flank with tapering lanceolate sheaths.
-- **Vascular Stems & Foliage:** 3 arching tubular stems, 5 branching pedicels, and 15 whorled leaves with parallel venation and natural arch drop.
-- **Botanical Micro-Structure:** Raised 3D papillae spots on inner petal blades, 6 versatile stamens with golden pollen-dusted anthers, and central 3-lobed stigma.
-- **Wireframe Blueprint to Velvet Surface:** Progressive stage animation where glowing isoline blueprints morph into illuminated 3D petals.
-- **Interactive 3D Orbit:** Drag to rotate in 3D around any angle with natural damping and smooth automatic turntable rotation when idle.
-- **Romantic Dedication Overlay:**
-  > *"For, MY MY MY MERI PYAARI AISHAAA — With All The Love From Your's KRRISH"*
-- **Instant Background Audio:** Seamless automatic playback of the acoustic song *Chalre Chalre Waal* with silent browser autoplay unlock.
+- **Pure Minimal Aesthetics:** 100% clean canvas with zero text overlays, zero hud badges, and zero intrusive controls.
+- **6 Curved 3D Petals:** Parametrically generated with 3 outer and 3 inner rotating petals, crimson/rose/gold freckles, and natural curling tips.
+- **Botanical Heart:** 6 cream filaments with golden pollen anthers and a central pistil.
+- **Vascular Stem & Leaves:** 4 organic arched leaves branching alternately from an emerald green stem with rhythmic gentle breeze sway.
+- **Dusty Lavender Soil Mound:** Textured earthen mound grounding the base of the plant.
+- **Celestial Stardust & Halo Rings:** 450 shimmering stardust points and counter-rotating elliptical halo rings enveloping the blossom.
+- **Instant Background Music:** Auto-playing acoustic track *Chalre Chalre Waal* with silent touch unlock for all mobile and desktop browsers.
 
 ---
 
-## ⚡ Mobile Zero-Lag Engineering
+## ⚡ Zero-Lag Mobile Architecture
 
-- **GPU-Accelerated WebGL Engine:** Built with Three.js rendering via hardware shaders on the device GPU, keeping CPU utilization under 5%.
-- **Adaptive Mobile Scaling:** Automatically caps device pixel ratio (`1.5×` on phones) so mobile GPUs are never overburdened rendering 4K buffers on small screens.
-- **Zero-Allocation Animation Loop:** No geometry or object garbage collection during `requestAnimationFrame`—running at a solid **60 to 120 FPS**.
-- **Touch-Locked Viewport:** `100dvh`, `overflow: hidden`, `overscroll-behavior: none`, `touch-action: none` to eliminate rubber-band bounce, scroll freeze, and layout shifts.
-- **Battery & Lifecycle Awareness:** Automatically pauses the render loop and audio when the browser tab is hidden or phone screen is locked (`visibilitychange`).
+Optimized specifically for mid-range and modern mobile devices to guarantee **locked 60 FPS** without lag, freeze, or battery drain:
+
+| Technique | Description |
+| :--- | :--- |
+| **Direct 32-Bit Pixel Buffering** | Renders thousands of pointillism particles directly into a single `Uint32Array` (`ImageData`) buffer, bypassing slow canvas 2D draw calls. |
+| **$O(N)$ Bucket Depth Sorting** | Replaces $O(N \log N)$ sorting with a 512-bucket linked-list depth sorter, eliminating CPU stalls and garbage collection. |
+| **CSS Hardware Glow** | Uses GPU-accelerated CSS `drop-shadow` instead of slow multi-pass canvas blur readbacks (`drawImage`), restoring full 60 FPS. |
+| **Pre-Calculated PRNG Tables** | All particle coordinates, radial offsets, and colors are deterministic using Mulberry32 PRNG seed 11, pre-allocated in typed arrays. |
+| **Viewport Locking** | Strict `100dvh`, `overflow: hidden`, `overscroll-behavior: none`, and `touch-action: none` prevents accidental browser pull-to-refresh or scrolling lag. |
+| **Lifecycle Sleep** | Automatically pauses animation and audio when the browser tab is hidden or phone screen is turned off (`visibilitychange`). |
 
 ---
 
@@ -54,63 +57,41 @@
 
 ```text
 Flowers-for-Aishaaa-coded-by-Krrish/
-├── index.html                           # Zero-lag 3D WebGL Neon Purple Lily website
+├── index.html                           # Zero-lag Pointillism Pink Lily web application
 ├── audio/
-│   └── chalre-chalre-waal.mp3           # Background acoustic song (Chalre Chalre Waal)
-├── js/
-│   └── three.min.js                     # Edge-cached Three.js library
+│   └── chalre-chalre-waal.mp3           # Acoustic background music (Chalre Chalre Waal)
 ├── python/
-│   ├── errorythm_lily_neon_purple.py   # Full 3D Python OpenCV/FFmpeg generator
-│   ├── lilyum.py                       # Pointillism Lily Python Pygame script
-│   └── requirements.txt                # Python dependencies (numpy, opencv-python, pygame)
-├── preview.png                          # Botanical specimen render preview
-├── vercel.json                          # Edge caching headers
+│   ├── lilyum.py                        # Original Pointillism Lily Python Pygame script
+│   ├── lilyum_kod_gorselleri.pdf        # Visual botanical design & references
+│   ├── errorythm_lily_neon_purple.py    # Python OpenCV/FFmpeg generator
+│   └── requirements.txt                 # Python dependencies (numpy, pygame, opencv-python)
+├── preview.png                          # Pointillism Lily render preview
+├── vercel.json                          # Edge cache headers (no-cache for instant updates)
 ├── .vercelignore                        # Deployment configuration
 ├── .gitignore                           # Git ignores
-└── README.md                            # Documentation, roadmap & live links
-```
-
----
-
-## 🗺️ Project Roadmap
-
-```mermaid
-flowchart LR
-    P1["Phase 1: Parametric 3D Geometry\n(Stems, 15 Leaves, 3 Lilies, 2 Buds)"] --> P2["Phase 2: Neon Purple Color Grading\n(6-Stop Palette + Electric Violet Glow)"]
-    P2 --> P3["Phase 3: Zero-Lag WebGL Engine\n(Three.js + 60 FPS Mobile Touch)"]
-    P3 --> P4["Phase 4: Instant Background Audio\n(Chalre Chalre Waal + Autoplay Unlock)"]
-    P4 --> P5["Phase 5: Vercel Live Deployment\n(flowers-for-aishaaa-coded-by-krrish)"]
+└── README.md                            # Documentation & live links
 ```
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Run in Browser
-Visit [https://flowers-for-aishaaa-coded-by-krrish.vercel.app](https://flowers-for-aishaaa-coded-by-krrish.vercel.app) or open [`index.html`](index.html).
-- **Drag / Swipe:** Orbit the 3D bouquet in 3D
-- **Pinch / Wheel:** Zoom in and out
-- **Replay button / `R` key:** Replay the 13s bloom animation from Stage 01
-- **Sound button / `Space` key:** Toggle audio or pause animation
+### 1. View Live Website
+Open [https://flowers-for-aishaaa-coded-by-krrish.vercel.app](https://flowers-for-aishaaa-coded-by-krrish.vercel.app) in any mobile or desktop browser.
+- **Tap Screen:** Unmutes / plays background audio instantly.
+- **`Space` key:** Pause or resume bloom growth.
+- **`R` key:** Reset bloom cycle.
 
-### 2. Run the Python Script
+### 2. Run the Python Pygame Version
 ```bash
 git clone https://github.com/krrish-codes-it/Flowers-for-Aishaaa-coded-by-Krrish.git
 cd Flowers-for-Aishaaa-coded-by-Krrish
-
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r python/requirements.txt
-
-# Render complete 1080x1920 30FPS MP4 video:
-python python/errorythm_lily_neon_purple.py
-
-# Or render quick preview keyframe images:
-python python/errorythm_lily_neon_purple.py --preview
+python python/lilyum.py
 ```
 
 ---
 
 <div align="center">
-  Coded with all the love by Krrish • Live at <a href="https://flowers-for-aishaaa-coded-by-krrish.vercel.app">flowers-for-aishaaa-coded-by-krrish.vercel.app</a>
+Made with ❤️ by Krrish for Aisha
 </div>
