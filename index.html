@@ -8,10 +8,6 @@
   <meta name="description" content="3D Parametric Botanical Oriental Lily Bouquet in Neon Purple & Electric Violet, coded for Aisha by Krrish." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308000f'/%3E%3Ccircle cx='32' cy='28' r='14' fill='%23ff0065'/%3E%3Cpath d='M32 42v16M28 48l4-4 4 4' stroke='%2338ff88' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -24,8 +20,6 @@
       height: 100vh;
       height: 100dvh;
       background: radial-gradient(circle at 50% 45%, #180325 0%, #0c0114 55%, #050008 100%);
-      color: #f7e6f8;
-      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
@@ -52,173 +46,6 @@
       z-index: 2;
       background: radial-gradient(circle at 50% 48%, transparent 40%, rgba(5, 0, 8, 0.45) 80%, rgba(3, 0, 6, 0.85) 100%);
     }
-
-    /* Museum Botanical HUD */
-    .botanical-hud {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-    }
-
-    /* Top Left Header */
-    .hud-header {
-      max-width: 480px;
-      animation: fadeIn 1.2s ease-out forwards;
-    }
-
-    .specimen-title {
-      font-size: clamp(14px, 3.4vw, 18px);
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #ffe8f5;
-      text-shadow: 0 0 16px rgba(255, 0, 101, 0.6);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ff1c91;
-      box-shadow: 0 0 10px #ff1c91, 0 0 18px #ff0065;
-      animation: pulseGlow 2s infinite ease-in-out;
-    }
-
-    .specimen-sub {
-      font-size: clamp(9px, 2.2vw, 11px);
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      color: #bb8bcc;
-      margin-top: 5px;
-      text-transform: uppercase;
-    }
-
-    .hud-divider {
-      width: 140px;
-      height: 1px;
-      margin-top: 8px;
-      background: linear-gradient(90deg, #ff1c91 0%, rgba(255, 28, 145, 0) 100%);
-    }
-
-    /* Romantic Dedication Text */
-    .dedication-container {
-      position: fixed;
-      top: 18%;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      pointer-events: none;
-      z-index: 12;
-      width: 90%;
-      max-width: 620px;
-      transition: opacity 1s ease, transform 1s ease;
-    }
-
-    .dedication-line-1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(17px, 4.8vw, 28px);
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: #ffffff;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 0, 101, 0.85), 0 0 48px rgba(255, 28, 145, 0.65);
-      margin-bottom: 5px;
-    }
-
-    .dedication-line-2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(13px, 3.4vw, 18px);
-      font-style: italic;
-      letter-spacing: 0.16em;
-      color: #ffd6ec;
-      text-shadow: 0 0 8px rgba(255, 180, 216, 0.8), 0 0 20px rgba(255, 0, 101, 0.6);
-    }
-
-    /* Bottom Telemetry & Controls */
-    .hud-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-    }
-
-    .telemetry-card {
-      max-width: 440px;
-      animation: fadeIn 1.2s ease-out forwards;
-    }
-
-    .stage-status {
-      font-size: clamp(10px, 2.4vw, 12px);
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #ff3d94;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      text-shadow: 0 0 12px rgba(255, 28, 145, 0.4);
-    }
-
-    .stage-eq {
-      font-size: clamp(8.5px, 2.0vw, 10.5px);
-      color: #9d7db3;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar-wrap {
-      width: clamp(160px, 45vw, 280px);
-      height: 3px;
-      background: rgba(72, 0, 34, 0.6);
-      border-radius: 2px;
-      overflow: hidden;
-      box-shadow: 0 0 8px rgba(255, 0, 101, 0.2);
-    }
-
-    .progress-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #ff0065, #f755a8, #ffe8f3);
-      box-shadow: 0 0 10px #ff1c91;
-      transition: width 0.1s linear;
-    }
-
-
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.8; }
-      50% { transform: scale(1.35); opacity: 1; }
-    }
-
-    @keyframes soundBar {
-      0%, 100% { height: 3px; }
-      50% { height: 12px; }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Touch hint */
-    .drag-hint {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: rgba(220, 180, 240, 0.55);
-      text-transform: uppercase;
-      pointer-events: none;
-      z-index: 8;
-      transition: opacity 1s ease;
-    }
   </style>
 </head>
 <body>
@@ -232,36 +59,7 @@
   <!-- Vignette -->
   <div class="vignette-overlay"></div>
 
-  <!-- Interactive Drag Hint -->
-  <div class="drag-hint" id="dragHint">✦ Drag to Orbit in 3D ✦</div>
 
-  <!-- Dedicated Romantic Heading -->
-  <div class="dedication-container" id="dedicationBox">
-    <div class="dedication-line-1">For, MY MY MY MERI PYAARI AISHAAA</div>
-    <div class="dedication-line-2">With All The Love From Your's KRRISH</div>
-  </div>
-
-  <!-- Museum Specimen Botanical HUD -->
-  <div class="botanical-hud">
-    <div class="hud-header">
-      <div class="specimen-title">
-        <span class="pulse-dot"></span>
-        Lilium Orientalis
-      </div>
-      <div class="specimen-sub">3D Parametric Botanical Reconstruction // Specimen No. 04</div>
-      <div class="hud-divider"></div>
-    </div>
-
-    <div class="hud-bottom">
-      <div class="telemetry-card">
-        <div class="stage-status" id="stageStatus">STAGE 01 // VASCULAR STEMS & LANCEOLATE FOLIAGE</div>
-        <div class="stage-eq" id="stageEq">S(u,v) : Bezier Spline Transport + Parallel Venation</div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" id="progressFill"></div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Three.js (Edge-cached local + reliable cdnjs fallback) -->
   <script src="js/three.min.js"></script>
@@ -1030,27 +828,9 @@
     const particles = new THREE.Points(pGeom, pMaterial);
     scene.add(particles);
 
-    // ========================================================================
-    // 7. CINEMATIC STAGE TIMELINE & BOTANICAL TELEMETRY
-    // ========================================================================
-    const STAGES = [
-      { t: 0.0, end: 2.4, title: "STAGE 01 // VASCULAR STEMS & LANCEOLATE FOLIAGE", eq: "S(u,v) : Bezier Spline Transport + Parallel Venation" },
-      { t: 2.4, end: 4.6, title: "STAGE 02 // 3D TEPAL ISOLINE BLUEPRINT", eq: "W(u) = w_max * sin(pi * u^0.58) + Ruffle(u,v)" },
-      { t: 4.6, end: 7.8, title: "STAGE 03 // SUBSURFACE PIGMENTATION & PAPILLAE", eq: "SSS Shader + Nectar Guide + Recurved Tepal Unfurling" },
-      { t: 7.8, end: 10.2, title: "STAGE 04 // ANDROECIUM ANTHERS & TRILOBED STIGMA", eq: "6 Versatile Filaments + Central Gynoecium Formation" },
-      { t: 10.2, end: 13.0, title: "STAGE 05 // COMPLETE BOTANICAL SPECIMEN REVEAL", eq: "Full 3D Bouquet Turntable Showcase" }
-    ];
-
-    const stageStatusEl = document.getElementById("stageStatus");
-    const stageEqEl = document.getElementById("stageEq");
-    const progressFillEl = document.getElementById("progressFill");
-    const dedicationBox = document.getElementById("dedicationBox");
-    const dragHint = document.getElementById("dragHint");
-
     let animTime = 0.0;
     const DURATION = 13.0;
     let isPaused = false;
-    let userInteracted = false;
 
 
 
@@ -1069,10 +849,6 @@
       isDragging = true;
       prevMouseX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
       prevMouseY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-      if (!userInteracted) {
-        userInteracted = true;
-        dragHint.style.opacity = "0";
-      }
       attemptAutoplay();
     }
 
@@ -1132,30 +908,6 @@
       // Loop time or hold in showcase stage
       const cycleTime = animTime % (DURATION + 10.0);
       const activeT = Math.min(cycleTime, DURATION);
-
-      // Update Telemetry Stage & Equation
-      let currentStage = STAGES[STAGES.length - 1];
-      for (let s of STAGES) {
-        if (activeT >= s.t && activeT < s.end) {
-          currentStage = s;
-          break;
-        }
-      }
-      if (stageStatusEl.textContent !== currentStage.title) {
-        stageStatusEl.textContent = currentStage.title;
-        stageEqEl.textContent = currentStage.eq;
-      }
-
-      const progress = clamp(activeT / DURATION, 0.0, 1.0);
-      progressFillEl.style.width = (progress * 100).toFixed(1) + "%";
-
-      // Dedication reveal
-      if (activeT > 3.0) {
-        const dAlpha = smootherstep(3.0, 6.0, activeT);
-        dedicationBox.style.opacity = dAlpha.toFixed(2);
-      } else {
-        dedicationBox.style.opacity = "0";
-      }
 
       // Wireframe blueprint fade-in & crossfade to solid petals
       const wireOpacity = (activeT < 4.6)
